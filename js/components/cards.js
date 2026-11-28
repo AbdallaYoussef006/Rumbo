@@ -1,8 +1,8 @@
 /**
  * components/cards.js — HTML templates for the three card types (styles: css/components/cards.css)
  *
- *   App.experienceCard(exp)   ticket / tour card: photo, badge, heart, rating, price
- *   App.placeCard(place)      tall photo card for a must-see place
+ *   App.experienceCard(exp)   ticket / tour card: photo, badge, heart, glass rating pill, price
+ *   App.placeCard(place)      tall photo card for a must-see place (glass name panel + rating pill)
  *   App.picCard(item, cityId) photo card for "<City> in pictures" (place or experience)
  *
  * Clicking anything with data-exp="<id>" opens experience.html?id=<id>.
@@ -15,8 +15,8 @@
   function experienceCard(e) {
     const deal = e.price.discountPercent > 0;
     const rating = e.rating
-      ? `<div class="rating">${ICON.star}<b>${e.rating}</b><span>(${e.reviewCount.toLocaleString()})</span></div>`
-      : `<div class="rating"><b style="color:var(--brand)">${t('new')}</b></div>`;
+      ? `<span class="glass-rate">${STAR}<b>${e.rating}</b><small>(${e.reviewCount.toLocaleString()})</small></span>`
+      : `<span class="glass-rate glass-rate--new">${t('new')}</span>`;
     return `
       <article class="card" data-exp="${e.id}">
         <div class="card__img">
@@ -24,10 +24,10 @@
           ${deal ? `<span class="badge badge--deal">${t('off', { n: e.price.discountPercent })}</span>`
                  : e.bookedCount > 50000 ? `<span class="badge">${t('bestseller')}</span>` : ''}
           <button class="heart ${App.fav.has(e.id) ? 'on' : ''}" data-fav="${e.id}" aria-label="${t('favorites')}">${ICON.heart}</button>
+          ${rating}
         </div>
         <span class="card__cat">${esc(e.subcategory || e.category || 'Experience')}</span>
         <h3 class="card__title">${esc(e.name)}</h3>
-        ${rating}
         ${e.freeCancellation ? `<span class="tag-free">✓ ${t('freeCancel')}</span>` : ''}
         <div class="price">
           ${t('from')} ${deal ? `<s>${App.money(e.price.original)}</s>` : ''}<strong>${TravelDB.formatPrice(e.price)}</strong>${deal ? `<span class="off">${t('save', { n: e.price.discountPercent })}</span>` : ''}
@@ -40,6 +40,7 @@
     return `
       <article class="place" data-place="${l.id}" data-place-city="${l.cityId}">
         ${img(l.image, l.name)}
+        ${l.rating ? `<span class="glass-rate place__rate">${STAR}<b>${Number(l.rating).toLocaleString(App.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b></span>` : ''}
         <div class="place__body">
           <h3>${esc(l.name)}</h3>
           <span>${n === 1 ? t('exp1') : t('expN', { n })}${l.startingPrice ? ` · ${t('from')} ${TravelDB.formatPrice(l.startingPrice)}` : ''}</span>

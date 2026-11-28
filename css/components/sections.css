@@ -16,7 +16,8 @@ section{margin:44px 0}
 .arrow:hover{border-color:var(--ink-3)}
 
 /* horizontal rail: 4 cards visible, scrolls sideways */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:8px 6px 22px;margin:-8px -6px -14px;scroll-padding:0 6px}   /* room for card shadows and the hover lift */
 .rail::-webkit-scrollbar{display:none}
 .rail > *{scroll-snap-align:start}
 
