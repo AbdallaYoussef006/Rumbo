@@ -7,9 +7,9 @@
  *     overPhoto     CSS selector of a hero photo (home page): the bar is clear glass
  *                   with white text until the photo is scrolled past
  *
- * Contains: logo (→ splash screen) · city picker · live search · language & currency ·
+ * Contains: logo (→ splash screen) · city picker (city-picker.js) · live search · language & currency ·
  * light/dark switch · Destinations · Trip planner · favourites counter · Sign in / user.
- * Uses: search.js, locale-picker.js, theme-switch.js, favorites.js
+ * Uses: city-picker.js, search.js, locale-picker.js, theme-switch.js, favorites.js
  * Styles: css/components/header.css · Owner: UI — Boudy · logic — Functionality team (Members 2 & 3)
  */
 (function (App) {
@@ -39,12 +39,7 @@
     header.innerHTML = `
       <div class="wrap header__row">
         <a class="logo" href="index.html" aria-label="Rumbo — Travel &amp; Tours, back to the start screen" title="Back to the start screen"><img class="logo__img" src="assets/logo/rumbo-logo-blue-framed.png" alt="Rumbo — Travel &amp; Tours" width="131" height="44"></a>
-        <label class="city-pick">${ICON.pin}<select id="city-select" aria-label="Choose city">
-          ${TravelDB.countries().map((co) => `<optgroup label="${esc(co.name)}">${co.cityIds.map((id) => {
-            const c = TravelDB.city(id);
-            return `<option value="${c.id}" ${c.id === city ? 'selected' : ''}>${esc(c.name)}</option>`;
-          }).join('')}</optgroup>`).join('')}
-        </select></label>
+        ${App.cityPicker.markup(city)}
         <div class="search">
           ${ICON.search}
           <input id="search-input" type="search" placeholder="${esc(t('search'))}" autocomplete="off">
@@ -67,6 +62,7 @@
       else location.href = `home.html?city=${e.target.value}`;
     });
     $('#search-input').addEventListener('input', (e) => App.search.render(e.target.value));
+    App.cityPicker.init();
     App.theme.init();
     App.localePicker.init();
 

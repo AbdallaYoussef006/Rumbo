@@ -40,9 +40,8 @@
 .logo:hover .logo__img,.logo:focus-visible .logo__img{transform:translateY(-2px) scale(1.04)}
 @media (prefers-reduced-motion:reduce){ .logo .logo__img{transition:none} .logo:hover .logo__img{transform:none} }
 
-/* ---------- City picker ---------- */
+/* ---------- City picker pill (the list it opens: components/city-picker.css) ---------- */
 .city-pick{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);color:var(--ink-2);font-weight:600;font-size:14px}
-.city-pick select{border:0;background:transparent;font:inherit;color:var(--ink);font-weight:700;outline:none;cursor:pointer;background-color:transparent;color-scheme:inherit}
 
 /* ---------- Live search ---------- */
 .search{position:relative;flex:1;max-width:520px}
@@ -94,7 +93,6 @@
 .header.on-photo .nav a,.header.on-photo .loc-btn,.header.on-photo .sign-in-link,.header.on-photo .loc-btn svg{color:#fff}
 .header.on-photo .nav a:hover,.header.on-photo .loc-btn:hover,.header.on-photo .loc-btn[aria-expanded="true"]{background:rgba(255,255,255,.16);border-color:transparent}
 .header.on-photo .city-pick{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38);color:#fff}
-.header.on-photo .city-pick select{color:#fff}
 .header.on-photo .search input{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#fff}
 .header.on-photo .search input::placeholder{color:rgba(255,255,255,.85)}
 .header.on-photo .search svg{color:#fff}

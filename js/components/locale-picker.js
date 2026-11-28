@@ -80,6 +80,7 @@
     open(tab) {
       if (!this.el) this.build();
       App.search.close();
+      if (App.cityPicker) App.cityPicker.close();
       this.show(tab);
       this.place();
       this.el.classList.add('open');
