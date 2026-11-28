@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/pages/home.css">
+<link rel="stylesheet" href="css/components/globe.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -121,6 +122,8 @@
   <!-- DESTINATIONS -->
   <section id="destinations">
     <div class="sec-head"><div><h2 data-i18n="moreDest">Explore more destinations</h2><p data-i18n="destSub">40 top cities in 21 countries</p></div></div>
+    <!-- 3D globe of the 40 cities (js/components/globe.js) — stays empty and hidden if the effect is switched off -->
+    <div class="globe" id="globe"></div>
     <div class="dests" id="dests"></div>
     <div class="dests-more"><button class="chip" id="dests-toggle" type="button" aria-expanded="false">Show all 40 cities</button></div>
   </section>
@@ -138,11 +141,13 @@
   </section>
 </main>
 
-<!-- Scripts (order matters): data → core → components → this page -->
+<!-- Scripts (order matters): data → core (fx.js = effects on/off) → components → this page -->
 <script src="data/database.js"></script>
+<script src="data/land-dots.js"></script>
 <script src="js/core/travelDB.js"></script>
 <script src="js/core/locale.js"></script>
 <script src="js/core/app.js"></script>
+<script src="js/core/fx.js"></script>
 <script src="js/components/favorites.js"></script>
 <script src="js/components/cards.js"></script>
 <script src="js/components/search.js"></script>
@@ -152,6 +157,7 @@
 <script src="js/components/header.js"></script>
 <script src="js/components/footer.js"></script>
 <script src="js/components/rails.js"></script>
+<script src="js/components/globe.js"></script>
 <script src="js/components/popover.js"></script>
 <script src="js/pages/home.js"></script>
 </body>

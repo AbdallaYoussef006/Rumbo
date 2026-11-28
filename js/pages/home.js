@@ -5,7 +5,7 @@
  *   - "<City> in pictures" photo cards
  *   - Top experiences + must-see places rails
  *   - All experiences: category chips, filters (free cancellation, deals, under $50), sort, place filter (?place=)
- *   - Destinations grid (18 cities, "Show all 40")
+ *   - Destinations: 3D globe of the 40 cities + grid (18 cities, "Show all 40")
  * Owner: UI — Boudy · logic — Functionality team (Members 2 & 3)
  */
 App.start(() => {
@@ -208,7 +208,10 @@ App.start(() => {
     root.style.setProperty('--city-bg-dark', on ? pic('dark') : '');
   }
 
-  function renderAll() { renderCityBg(); renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations(); }
+  function renderAll() {
+    renderCityBg(); renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations();
+    if (App.globe) App.globe.setCity(state.city);        // the 3D globe turns to the new city
+  }
 
   function updateUrl() {
     const q = new URLSearchParams({ city: state.city });
@@ -240,6 +243,9 @@ App.start(() => {
   $('#chip-deals').onclick = () => { state.deals = !state.deals; renderGrid(); };
   $('#chip-under50').onclick = () => { state.under50 = !state.under50; renderGrid(); };
   $('#sort-select').onchange = (e) => { state.sort = e.target.value; renderGrid(); };
+
+  // 3D globe in "Explore more destinations" (js/components/globe.js), if switched on
+  if (App.globe) App.globe.mount($('#globe'), { city: state.city, onExplore: setCity });
 
   renderAll();
   if (location.hash === '#all' || state.place) setTimeout(() => $('#all').scrollIntoView(), 50);
