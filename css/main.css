@@ -4,3 +4,4 @@
    Order matters: base first, then the components.
    ===================================================================== */
 @import url("base.css");
+@import url("components/locale-picker.css");
