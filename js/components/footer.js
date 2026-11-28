@@ -12,7 +12,7 @@
       <div class="wrap">
         <div class="foot">
           <div>
-            <img class="foot__logo" src="assets/logo/rumbo-logo-cream.png" alt="Rumbo — Travel &amp; Tours" width="150" height="50">
+            <img class="foot__logo" src="assets/logo/rumbo-logo-badge.png" alt="Rumbo — Travel &amp; Tours" width="151" height="50">
             <p style="margin:0;max-width:300px;line-height:1.6">${t('tagline')}</p>
           </div>
           <div><h4>${t('explore')}</h4><a href="home.html#destinations">${t('destinations')}</a><a href="home.html#all">${t('experiences')}</a><a href="planner.html">${t('planner')}</a></div>

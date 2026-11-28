@@ -29,18 +29,15 @@
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .header > .header__row::after{opacity:.12} }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .header > .header__row{background:var(--surface)} }
 
-/* ---------- Logo (navy on light, cream on dark — swaps with the theme) ---------- */
+/* ---------- Logo: the splash-screen navy logo, transparent (no background) ---------- */
 .logo{display:flex;align-items:center;gap:8px;flex:0 0 auto;line-height:0}
 .logo__img{height:44px;width:auto;display:block}
-.logo__img--dark{display:none}
-:root[data-theme="dark"] .logo__img--light{display:none}
-:root[data-theme="dark"] .logo__img--dark{display:block}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .logo__img--light{display:none}
-  :root:not([data-theme="light"]) .logo__img--dark{display:block}
-}
+/* over the photo and in dark mode: a soft white glow so the navy logo stays readable */
+.header.on-photo .logo__img{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 8px rgba(255,255,255,.55))}
+:root[data-theme="dark"] .logo__img{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 8px rgba(255,255,255,.55))}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .logo__img{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 8px rgba(255,255,255,.55))} }
 .logo .logo__img{transition:transform .35s cubic-bezier(.2,.8,.3,1.2),filter .35s ease}
-.logo:hover .logo__img,.logo:focus-visible .logo__img{transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 6px 10px rgba(4,45,94,.22))}
+.logo:hover .logo__img,.logo:focus-visible .logo__img{transform:translateY(-2px) scale(1.04)}
 @media (prefers-reduced-motion:reduce){ .logo .logo__img{transition:none} .logo:hover .logo__img{transform:none} }
 
 /* ---------- City picker ---------- */
@@ -103,8 +100,6 @@
 .header.on-photo .search svg{color:#fff}
 .header.on-photo .search input:focus{background:var(--surface);color:var(--ink)}
 .header.on-photo .search input:focus::placeholder{color:var(--ink-3)}
-.header.on-photo .logo__img--light{display:none!important}
-.header.on-photo .logo__img--dark{display:block!important}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){ .header .search{min-width:120px} }

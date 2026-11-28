@@ -38,7 +38,7 @@
     header.className = 'header';
     header.innerHTML = `
       <div class="wrap header__row">
-        <a class="logo" href="index.html" aria-label="Rumbo — Travel &amp; Tours, back to the start screen" title="Back to the start screen"><img class="logo__img logo__img--light" src="assets/logo/rumbo-logo-navy.png" alt="Rumbo — Travel &amp; Tours" width="132" height="44"><img class="logo__img logo__img--dark" src="assets/logo/rumbo-logo-cream.png" alt="" width="132" height="44"></a>
+        <a class="logo" href="index.html" aria-label="Rumbo — Travel &amp; Tours, back to the start screen" title="Back to the start screen"><img class="logo__img" src="assets/logo/rumbo-logo-blue-framed.png" alt="Rumbo — Travel &amp; Tours" width="131" height="44"></a>
         <label class="city-pick">${ICON.pin}<select id="city-select" aria-label="Choose city">
           ${TravelDB.countries().map((co) => `<optgroup label="${esc(co.name)}">${co.cityIds.map((id) => {
             const c = TravelDB.city(id);
