@@ -4,16 +4,18 @@
  * Turn any effect off by changing true → false below; the site works the same without it.
  *
  *   globe        3D globe of the 40 cities in "Explore more destinations"   js/components/globe.js
+ *   tilt         cards lean toward the mouse, with a moving glass shine      js/components/tilt.js
  *
  * To compare quickly without editing: open any page with ?fx=off (stays off while you browse),
  * and ?fx=on to bring the effects back.
  * People who asked their device for less motion (prefers-reduced-motion) get no moving effects.
  *
- * Each effect that is on also adds a class to <html> (fx-globe …) used by the effect's CSS.
+ * Each effect that is on also adds a class to <html> (fx-tilt, fx-parallax …) used by css/components/effects.css.
  */
 (function (App) {
   const SWITCH = {
     globe: true,
+    tilt: true,
   };
 
   // ?fx=off / ?fx=on — remembered for this browser tab
