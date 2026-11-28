@@ -1,0 +1,2 @@
+assets/logo/rumbo-logo-cream.png
+assets/logo/rumbo-logo-navy.png
