@@ -29,26 +29,27 @@
       </div>
     </div>
 
-    <!-- Search bar: date + travelers are saved for the trip planner; "Filters" filters the experiences below -->
+    <!-- Search bar: date + travelers are saved for the trip planner; "Filters" filters the experiences below.
+         Each field opens a glass popover (js/components/popover.js); the hidden inputs keep the values. -->
     <form class="hero-search" id="hero-search">
-      <label class="hs-field">
+      <div class="hs-field" data-pick="date" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         <span class="hs-text"><small data-i18n="when">When</small><b id="hs-date-text"></b></span>
         <svg class="hs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-        <input type="date" id="hs-date" class="hs-native">
-      </label>
-      <label class="hs-field">
+        <input type="date" id="hs-date" class="hs-native" tabindex="-1" aria-hidden="true">
+      </div>
+      <div class="hs-field" data-pick="guests" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.4c1.9.8 3 2.8 3 5.6"/></svg>
         <span class="hs-text"><small data-i18n="guests">Guests</small><b id="hs-guests-text"></b></span>
         <svg class="hs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-        <select id="hs-guests" class="hs-native"></select>
-      </label>
-      <label class="hs-field">
+        <select id="hs-guests" class="hs-native" tabindex="-1" aria-hidden="true"></select>
+      </div>
+      <div class="hs-field" data-pick="type" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4"/></svg>
         <span class="hs-text"><small data-i18n="filters">Filters</small><b id="hs-type-text"></b></span>
         <svg class="hs-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-        <select id="hs-type" class="hs-native"></select>
-      </label>
+        <select id="hs-type" class="hs-native" tabindex="-1" aria-hidden="true"></select>
+      </div>
       <button type="submit" class="hs-go">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span data-i18n="searchExp">Search experiences</span>
@@ -147,9 +148,11 @@
 <script src="js/components/search.js"></script>
 <script src="js/components/theme-switch.js"></script>
 <script src="js/components/locale-picker.js"></script>
+<script src="js/components/city-picker.js"></script>
 <script src="js/components/header.js"></script>
 <script src="js/components/footer.js"></script>
 <script src="js/components/rails.js"></script>
+<script src="js/components/popover.js"></script>
 <script src="js/pages/home.js"></script>
 </body>
 </html>

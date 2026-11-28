@@ -17,6 +17,8 @@
 
   const T = {
     en: {
+      clear: "Clear", today: "Today", done: "Done",
+      chooseCity: "Choose city", searchCity: "Search city", noCity: "No cities found",
       discover: "Discover {country}", picsHint: "Scroll or use the arrows · click any photo to open it",
       when: "When", anyDate: "Any date", guests: "Guests", trav1: "1 traveler", travN: "{n} travelers", filters: "Filters", allTypes: "All types", searchExp: "Search experiences", prevPhoto: "Previous photo", nextPhoto: "Next photo",
       destinations: "Destinations", planner: "Trip planner", signIn: "Sign in", logOut: "Log out", myTrip: "My trip",
@@ -43,6 +45,8 @@
       v4t: "40 cities", v4p: "From Cairo to Tokyo, the best things to do in one place.",
     },
     es: {
+      clear: "Borrar", today: "Hoy", done: "Listo",
+      chooseCity: "Elige ciudad", searchCity: "Buscar ciudad", noCity: "No se encontraron ciudades",
       discover: "Descubre {country}", picsHint: "Desplázate o usa las flechas · haz clic en una foto para abrirla",
       when: "Cuándo", anyDate: "Cualquier fecha", guests: "Viajeros", trav1: "1 viajero", travN: "{n} viajeros", filters: "Filtros", allTypes: "Todos los tipos", searchExp: "Buscar experiencias", prevPhoto: "Foto anterior", nextPhoto: "Foto siguiente",
       destinations: "Destinos", planner: "Planificador", signIn: "Iniciar sesión", logOut: "Cerrar sesión", myTrip: "Mi viaje",
@@ -69,6 +73,8 @@
       v4t: "40 ciudades", v4p: "De El Cairo a Tokio, lo mejor que hacer en un solo lugar.",
     },
     fr: {
+      clear: "Effacer", today: "Aujourd’hui", done: "OK",
+      chooseCity: "Choisir une ville", searchCity: "Rechercher une ville", noCity: "Aucune ville trouvée",
       discover: "Découvrez {country}", picsHint: "Faites défiler ou utilisez les flèches · cliquez sur une photo pour l’ouvrir",
       when: "Quand", anyDate: "N’importe quelle date", guests: "Voyageurs", trav1: "1 voyageur", travN: "{n} voyageurs", filters: "Filtres", allTypes: "Tous les types", searchExp: "Rechercher", prevPhoto: "Photo précédente", nextPhoto: "Photo suivante",
       destinations: "Destinations", planner: "Planificateur", signIn: "Se connecter", logOut: "Se déconnecter", myTrip: "Mon voyage",
@@ -95,6 +101,8 @@
       v4t: "40 villes", v4p: "Du Caire à Tokyo, les meilleures activités au même endroit.",
     },
     it: {
+      clear: "Cancella", today: "Oggi", done: "Fatto",
+      chooseCity: "Scegli la città", searchCity: "Cerca città", noCity: "Nessuna città trovata",
       discover: "Scopri {country}", picsHint: "Scorri o usa le frecce · clicca una foto per aprirla",
       when: "Quando", anyDate: "Qualsiasi data", guests: "Ospiti", trav1: "1 viaggiatore", travN: "{n} viaggiatori", filters: "Filtri", allTypes: "Tutti i tipi", searchExp: "Cerca esperienze", prevPhoto: "Foto precedente", nextPhoto: "Foto successiva",
       destinations: "Destinazioni", planner: "Pianificatore", signIn: "Accedi", logOut: "Esci", myTrip: "Il mio viaggio",
@@ -121,6 +129,8 @@
       v4t: "40 città", v4p: "Dal Cairo a Tokyo, le cose migliori da fare in un unico posto.",
     },
     de: {
+      clear: "Löschen", today: "Heute", done: "Fertig",
+      chooseCity: "Stadt wählen", searchCity: "Stadt suchen", noCity: "Keine Städte gefunden",
       discover: "Entdecke {country}", picsHint: "Scrollen oder Pfeile nutzen · Foto anklicken zum Öffnen",
       when: "Wann", anyDate: "Beliebiges Datum", guests: "Gäste", trav1: "1 Reisender", travN: "{n} Reisende", filters: "Filter", allTypes: "Alle Arten", searchExp: "Erlebnisse suchen", prevPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto",
       destinations: "Reiseziele", planner: "Reiseplaner", signIn: "Anmelden", logOut: "Abmelden", myTrip: "Meine Reise",
@@ -147,6 +157,8 @@
       v4t: "40 Städte", v4p: "Von Kairo bis Tokio – die besten Aktivitäten an einem Ort.",
     },
     pt: {
+      clear: "Limpar", today: "Hoje", done: "Pronto",
+      chooseCity: "Escolha a cidade", searchCity: "Buscar cidade", noCity: "Nenhuma cidade encontrada",
       discover: "Descubra {country}", picsHint: "Role ou use as setas · clique em uma foto para abri-la",
       when: "Quando", anyDate: "Qualquer data", guests: "Viajantes", trav1: "1 viajante", travN: "{n} viajantes", filters: "Filtros", allTypes: "Todos os tipos", searchExp: "Buscar experiências", prevPhoto: "Foto anterior", nextPhoto: "Próxima foto",
       destinations: "Destinos", planner: "Planejador", signIn: "Entrar", logOut: "Sair", myTrip: "Minha viagem",
@@ -173,6 +185,8 @@
       v4t: "40 cidades", v4p: "Do Cairo a Tóquio, o melhor para fazer em um só lugar.",
     },
     nl: {
+      clear: "Wissen", today: "Vandaag", done: "Klaar",
+      chooseCity: "Kies een stad", searchCity: "Zoek een stad", noCity: "Geen steden gevonden",
       discover: "Ontdek {country}", picsHint: "Scroll of gebruik de pijlen · klik op een foto om hem te openen",
       when: "Wanneer", anyDate: "Elke datum", guests: "Gasten", trav1: "1 reiziger", travN: "{n} reizigers", filters: "Filters", allTypes: "Alle soorten", searchExp: "Zoek belevenissen", prevPhoto: "Vorige foto", nextPhoto: "Volgende foto",
       destinations: "Bestemmingen", planner: "Reisplanner", signIn: "Inloggen", logOut: "Uitloggen", myTrip: "Mijn reis",
@@ -199,6 +213,8 @@
       v4t: "40 steden", v4p: "Van Caïro tot Tokio: de beste dingen om te doen op één plek.",
     },
     pl: {
+      clear: "Wyczyść", today: "Dziś", done: "Gotowe",
+      chooseCity: "Wybierz miasto", searchCity: "Szukaj miasta", noCity: "Nie znaleziono miast",
       discover: "Odkryj: {country}", picsHint: "Przewiń lub użyj strzałek · kliknij zdjęcie, aby je otworzyć",
       when: "Kiedy", anyDate: "Dowolna data", guests: "Goście", trav1: "1 podróżny", travN: "Podróżni: {n}", filters: "Filtry", allTypes: "Wszystkie rodzaje", searchExp: "Szukaj atrakcji", prevPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie",
       destinations: "Kierunki", planner: "Planer podróży", signIn: "Zaloguj się", logOut: "Wyloguj się", myTrip: "Moja podróż",
@@ -225,6 +241,8 @@
       v4t: "40 miast", v4p: "Od Kairu po Tokio — najlepsze atrakcje w jednym miejscu.",
     },
     ru: {
+      clear: "Очистить", today: "Сегодня", done: "Готово",
+      chooseCity: "Выберите город", searchCity: "Поиск города", noCity: "Города не найдены",
       discover: "Откройте: {country}", picsHint: "Прокручивайте или используйте стрелки · нажмите на фото, чтобы открыть",
       when: "Когда", anyDate: "Любая дата", guests: "Гости", trav1: "1 путешественник", travN: "Путешественников: {n}", filters: "Фильтры", allTypes: "Все типы", searchExp: "Найти впечатления", prevPhoto: "Предыдущее фото", nextPhoto: "Следующее фото",
       destinations: "Направления", planner: "Планировщик", signIn: "Войти", logOut: "Выйти", myTrip: "Моя поездка",
@@ -251,6 +269,8 @@
       v4t: "40 городов", v4p: "От Каира до Токио — лучшее в одном месте.",
     },
     tr: {
+      clear: "Temizle", today: "Bugün", done: "Tamam",
+      chooseCity: "Şehir seçin", searchCity: "Şehir ara", noCity: "Şehir bulunamadı",
       discover: "{country} keşfedin", picsHint: "Kaydırın veya okları kullanın · açmak için bir fotoğrafa tıklayın",
       when: "Ne zaman", anyDate: "Herhangi bir tarih", guests: "Misafirler", trav1: "1 gezgin", travN: "{n} gezgin", filters: "Filtreler", allTypes: "Tüm türler", searchExp: "Deneyim ara", prevPhoto: "Önceki fotoğraf", nextPhoto: "Sonraki fotoğraf",
       destinations: "Destinasyonlar", planner: "Gezi planlayıcı", signIn: "Giriş yap", logOut: "Çıkış yap", myTrip: "Gezim",
@@ -277,6 +297,8 @@
       v4t: "40 şehir", v4p: "Kahire'den Tokyo'ya, yapılacak en iyi şeyler tek bir yerde.",
     },
     ro: {
+      clear: "Șterge", today: "Azi", done: "Gata",
+      chooseCity: "Alege orașul", searchCity: "Caută oraș", noCity: "Nu s-au găsit orașe",
       discover: "Descoperă {country}", picsHint: "Derulează sau folosește săgețile · apasă pe o fotografie pentru a o deschide",
       when: "Când", anyDate: "Orice dată", guests: "Oaspeți", trav1: "1 călător", travN: "{n} călători", filters: "Filtre", allTypes: "Toate tipurile", searchExp: "Caută experiențe", prevPhoto: "Fotografia anterioară", nextPhoto: "Fotografia următoare",
       destinations: "Destinații", planner: "Planificator", signIn: "Autentificare", logOut: "Deconectare", myTrip: "Călătoria mea",
@@ -303,6 +325,8 @@
       v4t: "40 de orașe", v4p: "De la Cairo la Tokyo, cele mai bune activități într-un singur loc.",
     },
     nb: {
+      clear: "Tøm", today: "I dag", done: "Ferdig",
+      chooseCity: "Velg by", searchCity: "Søk etter by", noCity: "Fant ingen byer",
       discover: "Oppdag {country}", picsHint: "Rull eller bruk pilene · klikk på et bilde for å åpne det",
       when: "Når", anyDate: "Hvilken som helst dato", guests: "Gjester", trav1: "1 reisende", travN: "{n} reisende", filters: "Filtre", allTypes: "Alle typer", searchExp: "Søk etter opplevelser", prevPhoto: "Forrige bilde", nextPhoto: "Neste bilde",
       destinations: "Reisemål", planner: "Reiseplanlegger", signIn: "Logg inn", logOut: "Logg ut", myTrip: "Min reise",
@@ -329,6 +353,8 @@
       v4t: "40 byer", v4p: "Fra Kairo til Tokyo – det beste å gjøre på ett sted.",
     },
     da: {
+      clear: "Ryd", today: "I dag", done: "Færdig",
+      chooseCity: "Vælg by", searchCity: "Søg efter by", noCity: "Ingen byer fundet",
       discover: "Oplev {country}", picsHint: "Rul eller brug pilene · klik på et billede for at åbne det",
       when: "Hvornår", anyDate: "Enhver dato", guests: "Gæster", trav1: "1 rejsende", travN: "{n} rejsende", filters: "Filtre", allTypes: "Alle typer", searchExp: "Søg oplevelser", prevPhoto: "Forrige billede", nextPhoto: "Næste billede",
       destinations: "Destinationer", planner: "Rejseplanlægger", signIn: "Log ind", logOut: "Log ud", myTrip: "Min rejse",
@@ -355,6 +381,8 @@
       v4t: "40 byer", v4p: "Fra Kairo til Tokyo – det bedste at lave samlet ét sted.",
     },
     sv: {
+      clear: "Rensa", today: "Idag", done: "Klar",
+      chooseCity: "Välj stad", searchCity: "Sök stad", noCity: "Inga städer hittades",
       discover: "Upptäck {country}", picsHint: "Scrolla eller använd pilarna · klicka på en bild för att öppna den",
       when: "När", anyDate: "Valfritt datum", guests: "Gäster", trav1: "1 resenär", travN: "{n} resenärer", filters: "Filter", allTypes: "Alla typer", searchExp: "Sök upplevelser", prevPhoto: "Föregående bild", nextPhoto: "Nästa bild",
       destinations: "Resmål", planner: "Reseplanerare", signIn: "Logga in", logOut: "Logga ut", myTrip: "Min resa",

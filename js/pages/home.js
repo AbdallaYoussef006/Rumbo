@@ -75,22 +75,47 @@ App.start(() => {
   $('#hs-guests').innerHTML = Array.from({ length: 10 }, (_, k) => k + 1)
     .map((n) => `<option value="${n}" ${n === guests ? 'selected' : ''}>${n === 1 ? t('trav1') : t('travN', { n })}</option>`).join('');
 
-  function renderHeroSearch() {
+  // When / Guests only repaint their own text, so a chosen Filter isn't reset
+  function paintDate() {
     const d = $('#hs-date').value;
     $('#hs-date-text').textContent = d
       ? new Date(d + 'T12:00').toLocaleDateString(App.lang, { day: 'numeric', month: 'short' })
       : t('anyDate');
+  }
+  function paintGuests() {
     const g = Number($('#hs-guests').value);
     $('#hs-guests-text').textContent = g === 1 ? t('trav1') : t('travN', { n: g });
+  }
+  function renderHeroSearch() {
+    paintDate();
+    paintGuests();
     const cats = TravelDB.categories(state.city);
     $('#hs-type').innerHTML = `<option value="">${esc(t('allTypes'))}</option>` +
       cats.map((cat) => `<option value="${esc(cat)}" ${cat === state.category ? 'selected' : ''}>${esc(cat)}</option>`).join('');
     $('#hs-type-text').textContent = state.category || t('allTypes');
   }
   // open the native picker when the field is clicked (the real input is invisible on top)
-  $('#hs-date').addEventListener('click', (e) => { try { e.target.showPicker(); } catch { /* the browser opens it by itself */ } });
-  $('#hs-date').onchange = () => { tripSearch.date = $('#hs-date').value || undefined; saveTripSearch(); renderHeroSearch(); };
-  $('#hs-guests').onchange = () => { tripSearch.guests = Number($('#hs-guests').value); saveTripSearch(); renderHeroSearch(); };
+  // each field opens a glass popover under it (js/components/popover.js); choosing updates the hidden input + fires "change"
+  const setNative = (sel, value) => { const el = $(sel); el.value = value; el.dispatchEvent(new Event('change')); };
+  const openPicker = (field) => {
+    if (field.classList.contains('is-open')) { App.popover.close(); return; }
+    const kind = field.dataset.pick;
+    if (kind === 'date') {
+      App.popover.calendar(field, { label: t('when'), value: $('#hs-date').value, min: today, onSelect: (d) => setNative('#hs-date', d) });
+    } else if (kind === 'guests') {
+      App.popover.stepper(field, { label: t('guests'), value: Number($('#hs-guests').value), min: 1, max: 10,
+        format: (n) => (n === 1 ? t('trav1') : t('travN', { n })), onChange: (n) => setNative('#hs-guests', String(n)) });
+    } else {
+      App.popover.list(field, { label: t('filters'), value: $('#hs-type').value,
+        options: [...$('#hs-type').options].map((o) => ({ value: o.value, label: o.textContent })), onSelect: (v) => setNative('#hs-type', v) });
+    }
+  };
+  document.querySelectorAll('.hs-field[data-pick]').forEach((field) => {
+    field.addEventListener('click', () => openPicker(field));
+    field.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); openPicker(field); } });
+  });
+  $('#hs-date').onchange = () => { tripSearch.date = $('#hs-date').value || undefined; saveTripSearch(); paintDate(); };
+  $('#hs-guests').onchange = () => { tripSearch.guests = Number($('#hs-guests').value); saveTripSearch(); paintGuests(); };
   $('#hs-type').onchange = () => { $('#hs-type-text').textContent = $('#hs-type').value || t('allTypes'); };
   $('#hero-search').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -165,7 +190,25 @@ App.start(() => {
     $('#rail-pics').scrollLeft = 0;
   }
 
-  function renderAll() { renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations(); }
+  /* Special background for cities that have one (assets/bg/city/<city>-light.jpg + -dark.jpg).
+     Add a city id here once its two pictures are in the folder. */
+  const CITY_BG = ['london'];
+  /* The soft radial gradient background (css/components/glass-bg.css) is used on every city.
+     It wins over the city pictures in CITY_BG. To limit it to some cities again, use a list like ['london']. */
+  const GLASS_BG = 'all';
+  function renderCityBg() {
+    const root = document.documentElement, id = state.city;
+    const glass = GLASS_BG === 'all' || GLASS_BG.includes(id);
+    root.classList.toggle('bg-glass', glass);
+    const on = CITY_BG.includes(id) && !glass;
+    root.classList.toggle('city-bg', on);
+    // full address, because a url() inside a CSS variable is read relative to the CSS file, not the page
+    const pic = (mode) => `url("${new URL(`assets/bg/city/${id}-${mode}.jpg`, location.href).href}")`;
+    root.style.setProperty('--city-bg-light', on ? pic('light') : '');
+    root.style.setProperty('--city-bg-dark', on ? pic('dark') : '');
+  }
+
+  function renderAll() { renderCityBg(); renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations(); }
 
   function updateUrl() {
     const q = new URLSearchParams({ city: state.city });
@@ -175,7 +218,7 @@ App.start(() => {
 
   function setCity(id) {
     Object.assign(state, { city: id, place: null, category: '' });
-    $('#city-select').value = id;
+    App.cityPicker.set(id);
     updateUrl();
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
