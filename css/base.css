@@ -98,6 +98,15 @@ html.theme-fade, html.theme-fade :not(.plane-switch, .plane-switch *){transition
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg) var(--page-pattern) center top / 100% auto repeat-y;-webkit-font-smoothing:antialiased}
+/* City background (home page): js/pages/home.js adds .city-bg to <html> and sets
+   --city-bg-light / --city-bg-dark when assets/bg/city/<city>-light|dark.jpg exist.
+   The picture repeats down the page as you scroll (each one is made to join its own top and bottom); other cities keep the normal pattern. */
+html.city-bg{--page-pattern:var(--city-bg-light)}
+html.city-bg[data-theme="dark"]{--page-pattern:var(--city-bg-dark)}
+@media (prefers-color-scheme:dark){html.city-bg:not([data-theme="light"]){--page-pattern:var(--city-bg-dark)}}
+html.city-bg body{background:
+  linear-gradient(90deg,transparent 6%,color-mix(in srgb,var(--bg) 80%,transparent) 22%,color-mix(in srgb,var(--bg) 80%,transparent) 78%,transparent 94%),
+  var(--bg) var(--page-pattern) center top / 100% auto repeat-y}   /* repeats down the page like the normal pattern; soft fade in the middle keeps titles readable */
 input,select,textarea{color:var(--ink)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
