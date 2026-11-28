@@ -40,8 +40,8 @@
     "lng": 2.3488,
     "timeZone": "Europe/Paris",
     "priceFrom": 5.59,
-    "locationCount": 6,
-    "experienceCount": 20,
+    "locationCount": 5,
+    "experienceCount": 19,
     "rank": 3
   },
   {
@@ -220,8 +220,8 @@
     "lng": 19.03991,
     "timeZone": "Europe/Budapest",
     "priceFrom": 8.91,
-    "locationCount": 6,
-    "experienceCount": 20,
+    "locationCount": 5,
+    "experienceCount": 19,
     "rank": 15
   },
   {
@@ -491,7 +491,7 @@
     "timeZone": "Europe/Bucharest",
     "priceFrom": 5.59,
     "locationCount": 5,
-    "experienceCount": 20,
+    "experienceCount": 18,
     "rank": 33
   },
   {
@@ -536,7 +536,7 @@
     "timeZone": "Europe/Prague",
     "priceFrom": 5.59,
     "locationCount": 5,
-    "experienceCount": 20,
+    "experienceCount": 19,
     "rank": 36
   },
   {
@@ -596,7 +596,7 @@
     "timeZone": "Australia/Brisbane",
     "priceFrom": 10.45,
     "locationCount": 6,
-    "experienceCount": 20,
+    "experienceCount": 19,
     "rank": 40
   }
 ]

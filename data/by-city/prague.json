@@ -11,7 +11,7 @@
     "timeZone": "Europe/Prague",
     "priceFrom": 5.59,
     "locationCount": 5,
-    "experienceCount": 20,
+    "experienceCount": 19,
     "rank": 36
   },
   "locations": [
@@ -62,7 +62,7 @@
       "name": "Prague Live Shows & Entertainment",
       "description": "Catch a black light theatre show, hear Mozart in historic concert halls, or laugh through edgy Czech stand-up. Prague’s live entertainment blends classical roots with theatrics—think puppetry, jazz cellars, street performances in Old Town, and medieval tavern shows with fire acts and sword fights.",
       "image": "assets/img/loc/6145.jpg",
-      "experienceCount": 2,
+      "experienceCount": 1,
       "rating": 4.5,
       "ratingCount": 2074,
       "popularityRank": 3,
@@ -72,7 +72,6 @@
         "original": 26.85
       },
       "experienceIds": [
-        16386,
         31127
       ]
     },
@@ -367,39 +366,9 @@
       }
     },
     {
-      "id": 16386,
-      "cityId": "prague",
-      "popularityRank": 7,
-      "name": "Medieval Dinner Show with Unlimited Drinks",
-      "locationId": 6145,
-      "locationName": "Prague Live Shows & Entertainment",
-      "category": "Food & Drink",
-      "subcategory": "Dining",
-      "rating": 4.4,
-      "reviewCount": 483,
-      "bookedCount": 7776,
-      "image": "assets/img/exp/16386.jpg",
-      "duration": null,
-      "features": [
-        "Free cancellation",
-        "Meals included"
-      ],
-      "freeCancellation": true,
-      "lat": 50.08723,
-      "lng": 14.42461,
-      "isCombo": false,
-      "price": {
-        "currency": "USD",
-        "from": 71.61,
-        "original": 71.61,
-        "discountPercent": 0,
-        "type": "PER_PERSON"
-      }
-    },
-    {
       "id": 8908,
       "cityId": "prague",
-      "popularityRank": 8,
+      "popularityRank": 7,
       "name": "Prague Castle Guided Tour",
       "locationId": 1214,
       "locationName": "Prague Castle",
@@ -429,7 +398,7 @@
     {
       "id": 8916,
       "cityId": "prague",
-      "popularityRank": 9,
+      "popularityRank": 8,
       "name": "Prague Vltava River Sightseeing Cruise",
       "locationId": null,
       "locationName": null,
@@ -460,7 +429,7 @@
     {
       "id": 12140,
       "cityId": "prague",
-      "popularityRank": 10,
+      "popularityRank": 9,
       "name": "City Sightseeing: Prague Hop-on Hop-off Bus Tour with Optional River Cruise",
       "locationId": null,
       "locationName": null,
@@ -491,7 +460,7 @@
     {
       "id": 12100,
       "cityId": "prague",
-      "popularityRank": 11,
+      "popularityRank": 10,
       "name": "Prague Dinner Cruise on an Open-Top Glass Boat with Live Music",
       "locationId": null,
       "locationName": null,
@@ -522,7 +491,7 @@
     {
       "id": 18970,
       "cityId": "prague",
-      "popularityRank": 12,
+      "popularityRank": 11,
       "name": "IAM Illusion Art Museum Prague Entry Ticket",
       "locationId": 7516,
       "locationName": "Illusion Museums Prague",
@@ -554,7 +523,7 @@
     {
       "id": 15713,
       "cityId": "prague",
-      "popularityRank": 13,
+      "popularityRank": 12,
       "name": "Big Bus: Prague Hop-on Hop-off Bus Tour with Optional Vltava River Cruise",
       "locationId": null,
       "locationName": null,
@@ -585,7 +554,7 @@
     {
       "id": 15475,
       "cityId": "prague",
-      "popularityRank": 14,
+      "popularityRank": 13,
       "name": "Combo (Save 8%): Prague Castle + 1-Hour Prague River Cruise Tickets",
       "locationId": 1214,
       "locationName": "Prague Castle",
@@ -616,7 +585,7 @@
     {
       "id": 31127,
       "cityId": "prague",
-      "popularityRank": 15,
+      "popularityRank": 14,
       "name": "Reduta Jazz Club Concert Tickets",
       "locationId": 6145,
       "locationName": "Prague Live Shows & Entertainment",
@@ -645,7 +614,7 @@
     {
       "id": 15767,
       "cityId": "prague",
-      "popularityRank": 16,
+      "popularityRank": 15,
       "name": "Prague Astronomical Clock Tower: Tickets, Audio Guide & Tours",
       "locationId": 3659,
       "locationName": "Prague Astronomical Clock",
@@ -675,7 +644,7 @@
     {
       "id": 15474,
       "cityId": "prague",
-      "popularityRank": 17,
+      "popularityRank": 16,
       "name": "Prague Dinner Cruise with Live Music",
       "locationId": null,
       "locationName": null,
@@ -706,7 +675,7 @@
     {
       "id": 19472,
       "cityId": "prague",
-      "popularityRank": 18,
+      "popularityRank": 17,
       "name": "Tourist Tram: Prague Hop-on Hop-off Tram Tour",
       "locationId": null,
       "locationName": null,
@@ -736,7 +705,7 @@
     {
       "id": 12096,
       "cityId": "prague",
-      "popularityRank": 19,
+      "popularityRank": 18,
       "name": "Prague Vltava River Daytime Panoramic Sightseeing Cruise",
       "locationId": null,
       "locationName": null,
@@ -766,7 +735,7 @@
     {
       "id": 31641,
       "cityId": "prague",
-      "popularityRank": 20,
+      "popularityRank": 19,
       "name": "Prague Castle Audio Guide",
       "locationId": 1214,
       "locationName": "Prague Castle",

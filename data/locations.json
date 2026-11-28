@@ -490,25 +490,6 @@
     ]
   },
   {
-    "id": 257,
-    "cityId": "paris",
-    "name": "Moulin Rouge Paris Tickets",
-    "description": "Experience Paris’s nightlife at this iconic cabaret, where dazzling can-can dances captivate all.",
-    "image": "assets/img/loc/257.jpg",
-    "experienceCount": 1,
-    "rating": 4.5,
-    "ratingCount": 6343,
-    "popularityRank": 8,
-    "startingPrice": {
-      "currency": "USD",
-      "from": 136.51,
-      "original": 136.51
-    },
-    "experienceIds": [
-      6114
-    ]
-  },
-  {
     "id": 7046,
     "cityId": "paris",
     "name": "Madame Brasserie Eiffel Tower Tickets",
@@ -517,7 +498,7 @@
     "experienceCount": 0,
     "rating": 4.4,
     "ratingCount": 3326,
-    "popularityRank": 9,
+    "popularityRank": 8,
     "startingPrice": null,
     "experienceIds": []
   },
@@ -530,7 +511,7 @@
     "experienceCount": 0,
     "rating": 4.7,
     "ratingCount": 14286,
-    "popularityRank": 10,
+    "popularityRank": 9,
     "startingPrice": null,
     "experienceIds": []
   },
@@ -2556,25 +2537,6 @@
     ]
   },
   {
-    "id": 6952,
-    "cityId": "budapest",
-    "name": "Mandala Day Spa",
-    "description": "Unwind with curated Mandala Day Spa tickets offering soothing massages, tranquil spa access, and indulgent wellness experiences.",
-    "image": "assets/img/loc/6952.jpg",
-    "experienceCount": 1,
-    "rating": 4.5,
-    "ratingCount": 105,
-    "popularityRank": 4,
-    "startingPrice": {
-      "currency": "USD",
-      "from": 45.87,
-      "original": 45.87
-    },
-    "experienceIds": [
-      41493
-    ]
-  },
-  {
     "id": 4728,
     "cityId": "budapest",
     "name": "Buda Castle",
@@ -2583,7 +2545,7 @@
     "experienceCount": 0,
     "rating": 4.5,
     "ratingCount": 2008,
-    "popularityRank": 5,
+    "popularityRank": 4,
     "startingPrice": null,
     "experienceIds": []
   },
@@ -2596,7 +2558,7 @@
     "experienceCount": 1,
     "rating": 4.3,
     "ratingCount": 10987,
-    "popularityRank": 6,
+    "popularityRank": 5,
     "startingPrice": {
       "currency": "USD",
       "from": 82.8,
@@ -2615,7 +2577,7 @@
     "experienceCount": 0,
     "rating": null,
     "ratingCount": 0,
-    "popularityRank": 7,
+    "popularityRank": 6,
     "startingPrice": null,
     "experienceIds": []
   },
@@ -2628,7 +2590,7 @@
     "experienceCount": 6,
     "rating": 4.4,
     "ratingCount": 22495,
-    "popularityRank": 8,
+    "popularityRank": 7,
     "startingPrice": {
       "currency": "USD",
       "from": 33.57,
@@ -2652,7 +2614,7 @@
     "experienceCount": 1,
     "rating": 4.4,
     "ratingCount": 5462,
-    "popularityRank": 9,
+    "popularityRank": 8,
     "startingPrice": {
       "currency": "USD",
       "from": 17.9,
@@ -2671,7 +2633,7 @@
     "experienceCount": 0,
     "rating": 4.4,
     "ratingCount": 8807,
-    "popularityRank": 10,
+    "popularityRank": 9,
     "startingPrice": null,
     "experienceIds": []
   },
@@ -5650,19 +5612,17 @@
     "name": "Therme Bucuresti",
     "description": "Pick Therme Bucuresti tickets for a luxurious thermal spa experience. Enjoy 30+ pools, healing thermal waters, and a range of treatments. Feel refreshed and revitalized with massages, facials, and aromatherapy.",
     "image": "assets/img/loc/4318.jpg",
-    "experienceCount": 6,
+    "experienceCount": 4,
     "rating": 4.5,
     "ratingCount": 7749,
     "popularityRank": 2,
     "startingPrice": {
       "currency": "USD",
-      "from": 20.14,
-      "original": 20.14
+      "from": 27.97,
+      "original": 27.97
     },
     "experienceIds": [
-      22862,
       28531,
-      28532,
       21322,
       37482,
       25670
@@ -6115,7 +6075,7 @@
     "name": "Prague Live Shows & Entertainment",
     "description": "Catch a black light theatre show, hear Mozart in historic concert halls, or laugh through edgy Czech stand-up. Prague’s live entertainment blends classical roots with theatrics—think puppetry, jazz cellars, street performances in Old Town, and medieval tavern shows with fire acts and sword fights.",
     "image": "assets/img/loc/6145.jpg",
-    "experienceCount": 2,
+    "experienceCount": 1,
     "rating": 4.5,
     "ratingCount": 2074,
     "popularityRank": 3,
@@ -6125,7 +6085,6 @@
       "original": 26.85
     },
     "experienceIds": [
-      16386,
       31127
     ]
   },
@@ -6718,18 +6677,17 @@
     "name": "Brisbane To Moreton Island Tours",
     "description": "Discover day trips from Brisbane to Moreton Island, featuring snorkeling at Tangalooma Wrecks, beach time, and wildlife spotting. With guided marine tours, beach activities, and tropical buffets, these trips offer an ideal escape to Queensland’s natural coastal beauty.",
     "image": "assets/img/loc/2844.jpg",
-    "experienceCount": 8,
+    "experienceCount": 7,
     "rating": 4.2,
     "ratingCount": 2543,
     "popularityRank": 2,
     "startingPrice": {
       "currency": "USD",
-      "from": 103.84,
-      "original": 103.84
+      "from": 125.14,
+      "original": 131.72
     },
     "experienceIds": [
       19011,
-      15584,
       15038,
       37978,
       15585,

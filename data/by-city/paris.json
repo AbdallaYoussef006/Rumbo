@@ -10,8 +10,8 @@
     "lng": 2.3488,
     "timeZone": "Europe/Paris",
     "priceFrom": 5.59,
-    "locationCount": 6,
-    "experienceCount": 20,
+    "locationCount": 5,
+    "experienceCount": 19,
     "rank": 3
   },
   "locations": [
@@ -140,25 +140,6 @@
       ]
     },
     {
-      "id": 257,
-      "cityId": "paris",
-      "name": "Moulin Rouge Paris Tickets",
-      "description": "Experience Paris’s nightlife at this iconic cabaret, where dazzling can-can dances captivate all.",
-      "image": "assets/img/loc/257.jpg",
-      "experienceCount": 1,
-      "rating": 4.5,
-      "ratingCount": 6343,
-      "popularityRank": 8,
-      "startingPrice": {
-        "currency": "USD",
-        "from": 136.51,
-        "original": 136.51
-      },
-      "experienceIds": [
-        6114
-      ]
-    },
-    {
       "id": 7046,
       "cityId": "paris",
       "name": "Madame Brasserie Eiffel Tower Tickets",
@@ -167,7 +148,7 @@
       "experienceCount": 0,
       "rating": 4.4,
       "ratingCount": 3326,
-      "popularityRank": 9,
+      "popularityRank": 8,
       "startingPrice": null,
       "experienceIds": []
     },
@@ -180,7 +161,7 @@
       "experienceCount": 0,
       "rating": 4.7,
       "ratingCount": 14286,
-      "popularityRank": 10,
+      "popularityRank": 9,
       "startingPrice": null,
       "experienceIds": []
     }
@@ -548,36 +529,9 @@
       }
     },
     {
-      "id": 6114,
-      "cityId": "paris",
-      "popularityRank": 13,
-      "name": "Moulin Rouge Show with Champagne",
-      "locationId": 257,
-      "locationName": "Moulin Rouge Paris Tickets",
-      "category": "Entertainment",
-      "subcategory": "Cabarets",
-      "rating": 4.7,
-      "reviewCount": 1720,
-      "bookedCount": 36815,
-      "image": "assets/img/exp/6114.jpg",
-      "duration": null,
-      "features": [],
-      "freeCancellation": false,
-      "lat": 48.85755,
-      "lng": 2.35138,
-      "isCombo": false,
-      "price": {
-        "currency": "USD",
-        "from": 136.51,
-        "original": 136.51,
-        "discountPercent": 0,
-        "type": "PER_PERSON"
-      }
-    },
-    {
       "id": 6645,
       "cityId": "paris",
-      "popularityRank": 14,
+      "popularityRank": 13,
       "name": "Multi-Day Ticket to Disneyland® Paris",
       "locationId": 254,
       "locationName": "Disneyland® Paris Tickets",
@@ -607,7 +561,7 @@
     {
       "id": 39257,
       "cityId": "paris",
-      "popularityRank": 15,
+      "popularityRank": 14,
       "name": "Eiffel Tower Dedicated Reserved Summit Access by Elevator",
       "locationId": 243,
       "locationName": "Eiffel Tower Tickets",
@@ -636,7 +590,7 @@
     {
       "id": 9928,
       "cityId": "paris",
-      "popularityRank": 16,
+      "popularityRank": 15,
       "name": "Invalides: Napoleon's Tomb & Army Museum Skip-the-Line Entry Tickets",
       "locationId": 1534,
       "locationName": "Les Invalides Tickets",
@@ -666,7 +620,7 @@
     {
       "id": 35334,
       "cityId": "paris",
-      "popularityRank": 17,
+      "popularityRank": 16,
       "name": "Paris Notre-Dame Guided Tour with Cathedral Free Entry",
       "locationId": 256,
       "locationName": "Notre-Dame Paris Tickets",
@@ -695,7 +649,7 @@
     {
       "id": 32004,
       "cityId": "paris",
-      "popularityRank": 18,
+      "popularityRank": 17,
       "name": "The Lion King Musical",
       "locationId": null,
       "locationName": null,
@@ -723,7 +677,7 @@
     {
       "id": 2920,
       "cityId": "paris",
-      "popularityRank": 19,
+      "popularityRank": 18,
       "name": "Paris Catacombs Reserved Access Tickets",
       "locationId": 253,
       "locationName": "Paris Catacombs",
@@ -753,7 +707,7 @@
     {
       "id": 8008,
       "cityId": "paris",
-      "popularityRank": 20,
+      "popularityRank": 19,
       "name": "Sainte-Chapelle & Conciergerie Entry Tickets",
       "locationId": 1305,
       "locationName": "Sainte Chapelle Tickets",

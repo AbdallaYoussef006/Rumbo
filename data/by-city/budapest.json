@@ -10,8 +10,8 @@
     "lng": 19.03991,
     "timeZone": "Europe/Budapest",
     "priceFrom": 8.91,
-    "locationCount": 6,
-    "experienceCount": 20,
+    "locationCount": 5,
+    "experienceCount": 19,
     "rank": 15
   },
   "locations": [
@@ -69,25 +69,6 @@
       ]
     },
     {
-      "id": 6952,
-      "cityId": "budapest",
-      "name": "Mandala Day Spa",
-      "description": "Unwind with curated Mandala Day Spa tickets offering soothing massages, tranquil spa access, and indulgent wellness experiences.",
-      "image": "assets/img/loc/6952.jpg",
-      "experienceCount": 1,
-      "rating": 4.5,
-      "ratingCount": 105,
-      "popularityRank": 4,
-      "startingPrice": {
-        "currency": "USD",
-        "from": 45.87,
-        "original": 45.87
-      },
-      "experienceIds": [
-        41493
-      ]
-    },
-    {
       "id": 4728,
       "cityId": "budapest",
       "name": "Buda Castle",
@@ -96,7 +77,7 @@
       "experienceCount": 0,
       "rating": 4.5,
       "ratingCount": 2008,
-      "popularityRank": 5,
+      "popularityRank": 4,
       "startingPrice": null,
       "experienceIds": []
     },
@@ -109,7 +90,7 @@
       "experienceCount": 1,
       "rating": 4.3,
       "ratingCount": 10987,
-      "popularityRank": 6,
+      "popularityRank": 5,
       "startingPrice": {
         "currency": "USD",
         "from": 82.8,
@@ -128,7 +109,7 @@
       "experienceCount": 0,
       "rating": null,
       "ratingCount": 0,
-      "popularityRank": 7,
+      "popularityRank": 6,
       "startingPrice": null,
       "experienceIds": []
     },
@@ -141,7 +122,7 @@
       "experienceCount": 6,
       "rating": 4.4,
       "ratingCount": 22495,
-      "popularityRank": 8,
+      "popularityRank": 7,
       "startingPrice": {
         "currency": "USD",
         "from": 33.57,
@@ -165,7 +146,7 @@
       "experienceCount": 1,
       "rating": 4.4,
       "ratingCount": 5462,
-      "popularityRank": 9,
+      "popularityRank": 8,
       "startingPrice": {
         "currency": "USD",
         "from": 17.9,
@@ -184,7 +165,7 @@
       "experienceCount": 0,
       "rating": 4.4,
       "ratingCount": 8807,
-      "popularityRank": 10,
+      "popularityRank": 9,
       "startingPrice": null,
       "experienceIds": []
     }
@@ -665,38 +646,9 @@
       }
     },
     {
-      "id": 41493,
-      "cityId": "budapest",
-      "popularityRank": 17,
-      "name": "Budapest: Mandala Day Spa Entry & Luxury Pool Experience",
-      "locationId": 6952,
-      "locationName": "Mandala Day Spa",
-      "category": "Wellness",
-      "subcategory": "Spa",
-      "rating": 4.6,
-      "reviewCount": 29,
-      "bookedCount": 481,
-      "image": "assets/img/exp/41493.jpg",
-      "duration": null,
-      "features": [
-        "Free cancellation"
-      ],
-      "freeCancellation": true,
-      "lat": 47.52028,
-      "lng": 19.05494,
-      "isCombo": false,
-      "price": {
-        "currency": "USD",
-        "from": 45.87,
-        "original": 45.87,
-        "discountPercent": 0,
-        "type": "PER_PERSON"
-      }
-    },
-    {
       "id": 30958,
       "cityId": "budapest",
-      "popularityRank": 18,
+      "popularityRank": 17,
       "name": "Budapest Danube River Cruise in a Historic Paddle Steamer",
       "locationId": null,
       "locationName": null,
@@ -726,7 +678,7 @@
     {
       "id": 16354,
       "cityId": "budapest",
-      "popularityRank": 19,
+      "popularityRank": 18,
       "name": "Combo (Save 8%): Hungarian Parliament Multilingual Audio Guided Tour + Széchenyi Spa Entry Tickets",
       "locationId": 4973,
       "locationName": "Széchenyi Baths",
@@ -756,7 +708,7 @@
     {
       "id": 33769,
       "cityId": "budapest",
-      "popularityRank": 20,
+      "popularityRank": 19,
       "name": "Budapest Danube River Dinner Cruise",
       "locationId": null,
       "locationName": null,
