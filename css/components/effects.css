@@ -3,6 +3,7 @@
    Every rule starts with an html.fx-… class, so an effect that is switched off changes nothing.
    1. Tilt cards        js/components/tilt.js
    2. Hero parallax     js/components/parallax.js
+   3. Page transitions  js/components/transitions.js
    (the 3D globe has its own file: components/globe.css)
    ===================================================================== */
 
@@ -22,3 +23,12 @@ html.fx-tilt .is-tilt::before{content:"";position:absolute;inset:0;z-index:1;poi
 html.fx-parallax .hx__photo{overflow:hidden}        /* the photo is 7% bigger than its frame so its edges never show */
 html.fx-parallax .hx__photo img{transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--sy,0px)),0) scale(1.07);will-change:transform}
 html.fx-parallax .hx__panel{transform:translate3d(calc(var(--px,0px) * -.45),calc(var(--py,0px) * -.45),0)}
+
+/* ---------- 3. Page transitions (only where the browser supports them, and never for "less motion") ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+.exp__img{view-transition-name:exp-photo}                   /* the big photo on the experience page */
+::view-transition-group(exp-photo){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(exp-photo),::view-transition-new(exp-photo){height:100%;object-fit:cover;overflow:clip}

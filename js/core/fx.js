@@ -6,6 +6,7 @@
  *   globe        3D globe of the 40 cities in "Explore more destinations"   js/components/globe.js
  *   tilt         cards lean toward the mouse, with a moving glass shine      js/components/tilt.js
  *   parallax     hero photo and glass panel move at different depths         js/components/parallax.js
+ *   transitions  a card's photo grows into the experience page's photo       js/components/transitions.js
  *
  * To compare quickly without editing: open any page with ?fx=off (stays off while you browse),
  * and ?fx=on to bring the effects back.
@@ -18,6 +19,7 @@
     globe: true,
     tilt: true,
     parallax: true,
+    transitions: true,
   };
 
   // ?fx=off / ?fx=on — remembered for this browser tab
