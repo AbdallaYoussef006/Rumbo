@@ -10,6 +10,8 @@
 :root{
   --sp-blue:#042D5E;
   --sp-blue-hover:#0A3F80;
+  --sp-grad:linear-gradient(90deg,#1572C8 0%,#13B0A5 100%);        /* same as the site's main buttons */
+  --sp-grad-hover:linear-gradient(90deg,#105FA8 0%,#0F978E 100%);
   --sp-cream:#F2EADA;
   --sp-ink:#2A3340;
   --sp-font:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -40,13 +42,13 @@ body.sp{background:var(--sp-cream);font-family:var(--sp-font);color:var(--sp-ink
   border-radius:999px;font:500 max(15px,1.1cqw)/1 var(--sp-font);text-decoration:none;cursor:pointer;
   transition:background .2s,color .2s,transform .15s,box-shadow .2s;white-space:nowrap;border:1.5px solid var(--sp-blue)}
 .sp-btn svg{width:max(16px,1.35cqw);height:auto;transition:transform .2s}
-.sp-btn--primary{background:var(--sp-blue);color:#fff}
-.sp-btn--primary:hover{background:var(--sp-blue-hover);border-color:var(--sp-blue-hover)}
+.sp-btn--primary{background:var(--sp-grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(19,120,180,.25)}
+.sp-btn--primary:hover{background:var(--sp-grad-hover);border-color:transparent}
 .sp-btn--primary:hover svg{transform:translateX(4px)}
 .sp-btn--ghost{background:transparent;color:var(--sp-blue)}
 .sp-btn--ghost:hover{background:rgba(4,45,94,.07)}
 .sp-btn:active{transform:scale(.98)}
-.sp-btn:focus-visible,.sp-link:focus-visible,.sp-field input:focus-visible{outline:3px solid #E9A13B;outline-offset:3px}
+.sp-btn:focus-visible,.sp-link:focus-visible,.sp-field input:focus-visible{outline:3px solid #13B0A5;outline-offset:3px}
 .sp-small{margin:max(10px,.9cqw) 0 0;font-size:max(13px,.86cqw);color:#5B6573;text-align:center}
 .sp-link{color:var(--sp-blue);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(4,45,94,.3)}
 .sp-link:hover{border-bottom-color:var(--sp-blue)}

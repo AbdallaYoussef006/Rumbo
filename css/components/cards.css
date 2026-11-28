@@ -59,4 +59,4 @@
 .pic__name svg{flex:0 0 auto;width:15px;height:15px;fill:#fff;stroke:rgba(12,22,36,.6)}
 .pic__name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pic__rate{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(12,22,36,.45)}
-.pic__rate svg{width:13px;height:13px;fill:#3EE3CF}
+.pic__rate svg{width:13px;height:13px;fill:var(--teal-light)}

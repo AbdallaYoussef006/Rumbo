@@ -7,7 +7,7 @@
 section{margin:44px 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
 .sec-head h2{font-size:24px;margin:0;letter-spacing:-.4px}
-.sec-head h2::before{content:"";display:block;width:34px;height:3px;border-radius:3px;margin-bottom:12px;background:linear-gradient(90deg,#1572C8,#13B0A5)}
+.sec-head h2::before{content:"";display:block;width:34px;height:3px;border-radius:3px;margin-bottom:12px;background:var(--grad)}
 .sec-head p{margin:4px 0 0;color:var(--ink-3);font-size:14px}
 
 /* round arrow buttons (data-rail="<rail id>" data-dir="-1|1", handled in js/core/app.js) */

@@ -9,10 +9,18 @@
 
 /* ---------- Design tokens (light theme) ---------- */
 :root{
-  --brand:#0B6E69;          /* deep teal */
-  --brand-dark:#084F4B;
-  --brand-soft:#E3F2F0;
-  --accent:#F29E38;         /* saffron */
+  /* Brand: navy (logo) + blue → teal gradient. Teal is for small details on photos. */
+  --navy:#042D5E;           /* logo navy: strong text, footer */
+  --blue:#1572C8;
+  --teal:#13B0A5;
+  --teal-light:#2FE3C6;     /* icons on top of photos */
+  --grad:linear-gradient(90deg,#1572C8 0%,#13B0A5 100%);        /* main buttons and accents */
+  --grad-hover:linear-gradient(90deg,#105FA8 0%,#0F978E 100%);
+  --grad-light:linear-gradient(90deg,#5BC8FF 0%,#2FE3C6 100%);  /* text on dark photos */
+  --brand:#1572C8;          /* links, selected states, focus */
+  --brand-dark:#042D5E;     /* text on --brand-soft */
+  --brand-soft:#E7F1FB;
+  --accent:#F29E38;         /* saffron: stars, favourites counter */
   --ink:#15202B;            /* main text */
   --ink-2:#4A5562;          /* secondary text */
   --ink-3:#8A94A0;          /* hints */
@@ -20,8 +28,8 @@
   --bg:#FFFFFF;
   --page-pattern:url(../assets/bg/pattern-light.jpg);   /* travel pattern behind every page, repeats down */
   --surface:#FFFFFF;        /* cards, inputs, menus */
-  --btn:#0B6E69;            /* button background (white text) */
-  --footer-bg:#15202B;
+  --btn:var(--grad);        /* button background (white text) */
+  --footer-bg:#042D5E;      /* navy */
   --bg-2:#F6F7F8;
   --deal:#D9480F;
   --good:#1E8E5A;
@@ -46,12 +54,12 @@
    Dark when the user picked it with the switch (data-theme="dark" on <html>),
    or when they never picked and the system is dark. Keep both blocks the same. */
 :root[data-theme="dark"]{
-  --brand:#2BB3AA; --brand-dark:#8FDCD5; --brand-soft:rgba(43,179,170,.16);
+  --brand:#5BA8F0; --brand-dark:#A9D2FA; --brand-soft:rgba(91,168,240,.16);
   --accent:#F2A541;
   --ink:#E8EDF2; --ink-2:#B4BEC9; --ink-3:#8793A0;
   --line:#2A3440;
   --bg:#0F151B; --page-pattern:url(../assets/bg/pattern-dark.jpg); --bg-2:#18212A; --surface:#18212A;
-  --footer-bg:#0A0F14;
+  --footer-bg:#06182F;
   --deal:#F0703A; --good:#3CC48A;
   --shadow:0 6px 24px rgba(0,0,0,.35);
   --glass-fill:linear-gradient(135deg,rgba(60,85,110,.50) 0%,rgba(18,26,34,.42) 45%,rgba(40,60,80,.46) 100%);
@@ -64,12 +72,12 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --brand:#2BB3AA; --brand-dark:#8FDCD5; --brand-soft:rgba(43,179,170,.16);
+    --brand:#5BA8F0; --brand-dark:#A9D2FA; --brand-soft:rgba(91,168,240,.16);
     --accent:#F2A541;
     --ink:#E8EDF2; --ink-2:#B4BEC9; --ink-3:#8793A0;
     --line:#2A3440;
     --bg:#0F151B; --page-pattern:url(../assets/bg/pattern-dark.jpg); --bg-2:#18212A; --surface:#18212A;
-    --footer-bg:#0A0F14;
+    --footer-bg:#06182F;
     --deal:#F0703A; --good:#3CC48A;
     --shadow:0 6px 24px rgba(0,0,0,.35);
     --glass-fill:linear-gradient(135deg,rgba(60,85,110,.50) 0%,rgba(18,26,34,.42) 45%,rgba(40,60,80,.46) 100%);
@@ -116,15 +124,15 @@ select option:checked{background-color:var(--bg-2);color:var(--ink);font-weight:
 
 /* ---------- Buttons, chips, selects ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;border:0;font-weight:700;font-size:15px;background:var(--btn);color:#fff;transition:background .15s}
-.btn:hover{filter:brightness(1.12)}
+.btn:hover{background:var(--grad-hover)}
 .btn--ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.btn--ghost:hover{background:var(--bg-2);filter:none}
+.btn--ghost:hover{background:var(--bg-2)}
 .btn--ghost.on{color:#E0245E;border-color:#F3B5C8;background:#FFF3F7}
 .btn--ghost.on svg{fill:currentColor}
 :root[data-theme="dark"] .btn--ghost.on{background:rgba(224,36,94,.12);border-color:rgba(224,36,94,.45)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn--ghost.on{background:rgba(224,36,94,.12);border-color:rgba(224,36,94,.45)} }
 
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;color:var(--ink-2)}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
 .select{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;background:var(--surface);color:var(--ink)}
 @media (max-width:760px){ .select{margin-left:0} }

@@ -32,12 +32,12 @@
   background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hero__kicker svg{width:15px;height:15px;fill:#fff;stroke:rgba(6,18,34,.5)}
 .hx h1{font-size:clamp(36px,5vw,66px);line-height:1.04;margin:18px 0 14px;letter-spacing:-.035em;font-weight:800;text-shadow:0 2px 20px rgba(0,20,45,.25)}
-.hero__city{background:linear-gradient(90deg,#5BC8FF 0%,#2FE3C6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero__city{background:var(--grad-light);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .hx p{margin:0;font-size:17px;line-height:1.5;max-width:520px;opacity:.95}
 .hero__stats{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap}
 .hero__stat{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25;opacity:.95}
 .hero__stat b{display:block;font-size:19px;font-weight:800}
-.hero__ic svg{display:block;width:26px;height:26px;fill:#3EE3CF}
+.hero__ic svg{display:block;width:26px;height:26px;fill:var(--teal-light)}
 
 /* ---------- 2. Search bar (When · Guests · Filters · Search) ---------- */
 .hero-search{position:relative;z-index:3;display:flex;align-items:center;width:min(960px,calc(100% - 32px));margin:-74px auto 0;padding:12px 12px 12px 16px;
@@ -59,9 +59,9 @@
 /* the real <input type=date> / <select> is invisible on top of each field, so the native picker opens */
 .hs-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;margin:0;font-size:16px;-webkit-appearance:none;appearance:none}
 .hs-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;margin-left:10px;padding:0 26px;border:0;border-radius:999px;
-  background:linear-gradient(90deg,#1572C8 0%,#13B0A5 100%);box-shadow:0 8px 20px rgba(19,120,180,.3);
+  background:var(--grad);box-shadow:0 8px 20px rgba(19,120,180,.3);
   color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .2s,transform .2s}
-.hs-go:hover{background:linear-gradient(90deg,#105fa8 0%,#0f978e 100%);transform:translateY(-1px)}
+.hs-go:hover{background:var(--grad-hover);transform:translateY(-1px)}
 .hs-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .hs-go .hs-arrow{stroke-linejoin:round}
 
