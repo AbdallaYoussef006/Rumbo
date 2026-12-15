@@ -25,7 +25,7 @@
     let html = '';
     if (r.cities.length) html += `<div class="sr-group">${t('cities')}</div>` + r.cities.map((c) => item(c.image, c.name, c.country, `home.html?city=${c.id}`)).join('');
     if (r.locations.length) html += `<div class="sr-group">${t('places')}</div>` + r.locations.map((l) => item(l.image, l.name, TravelDB.city(l.cityId).name, `home.html?city=${l.cityId}&place=${l.id}#all`)).join('');
-    if (r.experiences.length) html += `<div class="sr-group">${t('experiences')}</div>` + r.experiences.map((e) => item(e.image, e.name, `${TravelDB.city(e.cityId).name} · ${t('from')} ${TravelDB.formatPrice(e.price)}`, `experience.html?id=${e.id}`)).join('');
+    if (r.experiences.length) html += `<div class="sr-group">${t('experiences')}</div>` + r.experiences.map((e) => item(e.image, e.name, `${TravelDB.city(e.cityId).name} · ${t('from')} ${TravelDB.formatPrice(e.price)}`, `experience.html?id=${e.id}&city=${e.cityId}`)).join('');
     box.innerHTML = html || `<div class="sr-group">${t('noResults')}</div>`;
     box.classList.add('open');
   }

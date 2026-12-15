@@ -7,7 +7,7 @@
  */
 App.start(() => {
   const { $, esc, img, params, ICON, fav, experienceCard } = App;
-  const e = TravelDB.experience(params.get('id'));
+  const e = TravelDB.experience(params.get('id'), params.get('city'));
 
   App.renderHeader({ city: e ? e.cityId : undefined });
   App.renderFooter();

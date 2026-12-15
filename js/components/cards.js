@@ -18,7 +18,7 @@
       ? `<span class="glass-rate">${STAR}<b>${e.rating}</b><small>(${e.reviewCount.toLocaleString()})</small></span>`
       : `<span class="glass-rate glass-rate--new">${t('new')}</span>`;
     return `
-      <article class="card" data-exp="${e.id}">
+      <article class="card" data-exp="${e.id}" data-city="${e.cityId}">
         <div class="card__img">
           ${img(e.image, e.name)}
           ${deal ? `<span class="badge badge--deal">${t('off', { n: e.price.discountPercent })}</span>`
@@ -65,7 +65,7 @@
   document.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-fav]')) return;
     const exp = ev.target.closest('[data-exp]');
-    if (exp) location.href = `experience.html?id=${exp.dataset.exp}`;
+    if (exp) location.href = `experience.html?id=${exp.dataset.exp}${exp.dataset.city ? `&city=${exp.dataset.city}` : ''}`;
   });
   // keyboard: Enter on a focused photo card opens it
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('pic')) e.target.click(); });

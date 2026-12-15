@@ -109,7 +109,10 @@
       return o.limit ? list.slice(0, o.limit) : list;
     },
 
-    experience(id) { return db.experiences.find((e) => e.id === Number(id)); },
+    experience(id, cityId) {
+      const n = Number(id);   // the same id can sit in two cities (e.g. Dubai + Abu Dhabi): prefer the asked city
+      return (cityId && db.experiences.find((e) => e.id === n && e.cityId === cityId)) || db.experiences.find((e) => e.id === n);
+    },
 
     categories(cityId) {
       const set = new Set(this.experiences({ city: cityId }).map((e) => e.category).filter(Boolean));
