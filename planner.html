@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/planner.css">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -16,12 +17,33 @@
 <body>
 
 <main class="wrap">
-  <div class="notice">
-    <h2>Smart Trip Planner — coming soon</h2>
-    <p>Pick a city, your number of days and your budget, and Rumbo will build a day-by-day plan from the best-rated experiences.
-    This page is being built by the team.</p>
-    <a class="btn" href="home.html">Explore experiences meanwhile</a>
+  <div class="page-head">
+    <h1 data-i18n="planner">Trip planner</h1>
+    <p>Pick a city, how many days and your budget — we'll build a day-by-day plan from the best-rated experiences.</p>
   </div>
+
+  <form class="pl-bar" id="pl-form" autocomplete="off">
+    <label class="pl-field">
+      <span class="pl-field__label">City</span>
+      <select id="pl-city" class="pl-control" aria-label="City"></select>
+    </label>
+    <div class="pl-field">
+      <span class="pl-field__label">Days</span>
+      <div class="pl-stepper">
+        <button type="button" id="pl-minus" aria-label="Fewer days">−</button>
+        <b id="pl-days-text">3 days</b>
+        <button type="button" id="pl-plus" aria-label="More days">+</button>
+      </div>
+    </div>
+    <label class="pl-field">
+      <span class="pl-field__label">Budget per person</span>
+      <span class="pl-money"><span id="pl-cur">$</span><input id="pl-budget" class="pl-control" type="number" min="1" step="any" inputmode="decimal" aria-label="Budget per person"><small id="pl-cur-code">USD</small></span>
+    </label>
+    <button class="pl-go" type="submit">Build my plan</button>
+  </form>
+  <div class="pl-presets" id="pl-presets" aria-label="Budget presets"></div>
+
+  <div id="plan" aria-live="polite"></div>
 </main>
 
 <!-- Scripts (order matters): data → core → components → this page -->
@@ -40,6 +62,6 @@
 <script src="js/components/footer.js"></script>
 <script src="js/components/rails.js"></script>
 <script src="js/components/transitions.js"></script>
-<script src="js/pages/planner.js"></script>
+<script src="js/planner.js"></script>
 </body>
 </html>

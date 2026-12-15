@@ -1,0 +1,66 @@
+/* =====================================================================
+   pages/planner.css — styles used only on planner.html (logic: js/pages/planner.js)
+   1. Form bar: City · Days · Budget · Build   (same glass bar as the home search)
+   2. Budget presets
+   3. Summary, note, day sections, time-of-day labels, free day
+   Owner: UI — Boudy
+   ===================================================================== */
+
+/* ---------- 1. Form bar ---------- */
+.pl-bar{display:flex;align-items:center;gap:0;margin:22px 0 12px;padding:10px 10px 10px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--glass-field-rim);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 1px var(--glass-rim),var(--glass-drop)}
+.pl-field{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 20px;border-radius:999px;cursor:pointer;transition:background-color .15s}
+.pl-field + .pl-field::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.pl-field:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.pl-field:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.pl-field__label{font-size:12px;font-weight:600;color:var(--ink-3)}
+.pl-control{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:0}
+select.pl-control{cursor:pointer;text-overflow:ellipsis}
+.pl-control::-webkit-outer-spin-button,.pl-control::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pl-control[type=number]{-moz-appearance:textfield;appearance:textfield}
+.pl-money{display:flex;align-items:baseline;gap:4px;font-size:15px;font-weight:700;color:var(--ink)}
+.pl-money small{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+
+.pl-stepper{display:flex;align-items:center;gap:12px}
+.pl-stepper b{min-width:56px;text-align:center;font-size:15px}
+.pl-stepper button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center;padding:0}
+.pl-stepper button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.pl-stepper button:disabled{opacity:.35;cursor:default}
+
+.pl-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:54px;margin-left:10px;padding:0 28px;border:0;border-radius:999px;
+  background:var(--grad);box-shadow:0 8px 20px rgba(19,120,180,.3);color:#fff;font:inherit;font-size:15px;font-weight:700;transition:background-color .2s,transform .2s}
+.pl-go:hover{background:var(--grad-hover);transform:translateY(-1px)}
+
+/* ---------- 2. Budget presets ---------- */
+.pl-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding-left:6px}
+
+/* ---------- 3. Result ---------- */
+.pl-sum{display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:var(--bg-2);border-radius:16px;padding:18px 22px;margin:26px 0 18px}
+.pl-sum > div{font-size:13px;color:var(--ink-3)}
+.pl-sum b{display:block;font-size:22px;color:var(--ink)}
+.pl-sum .pl-save{margin-left:auto;height:44px}
+.pl-sum .pl-save svg{width:17px;height:17px}
+.pl-note{margin:-8px 0 0;padding:12px 16px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:14px;line-height:1.5}
+.pl-fine{margin:36px 0 10px;color:var(--ink-3);font-size:12.5px;line-height:1.5}
+
+.pl-day{margin:34px 0}
+.pl-grid{grid-template-columns:repeat(3,1fr)}
+.pl-slot{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pl-slot__label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.pl-slot__label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad)}
+
+.pl-free{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px;border:1.5px dashed var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.pl-free span{color:var(--ink-2);font-size:14px;margin-bottom:8px}
+
+@media (max-width:1024px){ .pl-field{padding:8px 14px} }
+@media (max-width:900px){ .pl-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:760px){
+  .pl-bar{flex-direction:column;align-items:stretch;border-radius:24px;padding:10px}
+  .pl-field{padding:10px 14px;border-radius:16px}
+  .pl-field + .pl-field::before{left:14px;right:14px;top:0;bottom:auto;width:auto;height:1px}
+  .pl-go{margin:6px 0 0;width:100%}
+  .pl-sum .pl-save{margin-left:0;width:100%}
+}
+@media (max-width:560px){ .pl-grid{grid-template-columns:1fr} }
