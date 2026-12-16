@@ -74,3 +74,8 @@
 .pic__name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pic__rate{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(12,22,36,.45)}
 .pic__rate svg{width:13px;height:13px;fill:var(--teal-light)}
+
+/* Add to cart button on experience cards (js/features/cart.js) */
+.card-cart{width:100%;margin-top:10px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;transition:background .15s}
+.card-cart:hover{background:var(--brand-soft)}
+.card-cart.in-cart{background:var(--brand-soft);color:var(--brand-dark);border-color:transparent}
