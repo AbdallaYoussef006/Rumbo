@@ -37,6 +37,8 @@ Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets
 | Home page — hero photo, search bar with When / Guests / Filters, the city in pictures, rails, destinations | `home.html`, `js/pages/home.js` |
 | Experience details — facts, features, map, booking box, similar experiences | `experience.html`, `js/pages/experience.js` |
 | Favourites and **My trip** — saved experiences, cities and the total price | `js/components/favorites.js`, `js/pages/my-trip.js` |
+| **Smart trip planner** — pick a city, days and a budget and get a day-by-day plan (morning, afternoon, evening) from the best-rated experiences | `planner.html`, `js/pages/planner.js` |
+| **Cart and checkout** — guests and a date for each experience, promo codes, undo, then Details and a ticket-style confirmation. Demo payment with Visa, Mastercard, PayPal or Google Pay: nothing is charged and card numbers are never saved | `cart.html`, `js/features/cart.js`, `js/pages/cart.js` |
 | **3D globe** — every city on a turning globe, zoom, grouped pins, and a plane that flies to the chosen city | `js/components/globe.js` |
 | **Tilt cards** — cards lean toward the mouse with a moving shine | `js/components/tilt.js` |
 | **Hero parallax** — the photo and the glass panel move at different depths | `js/components/parallax.js` |
@@ -53,7 +55,8 @@ Rumbo/
 ├── home.html         Home page for a city
 ├── experience.html   One experience in detail (?id=…)
 ├── my-trip.html      Saved favourites and total price
-├── planner.html      Smart Trip Planner (Phase 2)
+├── planner.html      Smart trip planner
+├── cart.html         Cart and demo checkout
 ├── about.html        About the project and the team
 ├── login.html, signup.html   Open the sign-in popup
 │
@@ -66,11 +69,11 @@ Rumbo/
 ├── js/
 │   ├── core/         travelDB · locale · app · fx (effects switch)
 │   ├── components/   header · search · cards · globe · tilt …
-│   ├── features/     sign in / sign up (Firebase)
+│   ├── features/     sign in / sign up (Firebase) · cart
 │   └── pages/        one script per page
 │
 ├── data/             The travel database
-├── assets/           Photos, logos, backgrounds
+├── assets/           Photos, logos, backgrounds, payment logos
 ├── tests/            Automatic checks (GitHub Actions)
 └── .github/workflows/  ci.yml — the Actions workflow
 ```
