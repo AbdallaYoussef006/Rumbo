@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-glass">
 <head>
 <meta charset="utf-8">
 <script>/* apply saved light/dark choice before the page paints */try{var t=localStorage.getItem('rumbo:theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -23,10 +23,12 @@
   </div>
 
   <form class="pl-bar" id="pl-form" autocomplete="off">
-    <label class="pl-field">
+    <div class="pl-field" id="pl-city-field">
       <span class="pl-field__label">City</span>
-      <select id="pl-city" class="pl-control" aria-label="City"></select>
-    </label>
+      <!-- glass list (js/components/popover.js); the hidden select keeps the value -->
+      <button type="button" id="pl-city-btn" class="pl-control pl-pick" aria-haspopup="listbox" aria-expanded="false"><span id="pl-city-label"></span><svg class="pl-pick__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <select id="pl-city" tabindex="-1" aria-hidden="true" hidden></select>
+    </div>
     <div class="pl-field">
       <span class="pl-field__label">Days</span>
       <div class="pl-stepper">
@@ -53,6 +55,7 @@
 <script src="js/core/app.js"></script>
 <script src="js/core/fx.js"></script>
 <script src="js/components/favorites.js"></script>
+<script src="js/features/cart.js"></script>
 <script src="js/components/cards.js"></script>
 <script src="js/components/search.js"></script>
 <script src="js/components/theme-switch.js"></script>
@@ -62,6 +65,7 @@
 <script src="js/components/footer.js"></script>
 <script src="js/components/rails.js"></script>
 <script src="js/components/transitions.js"></script>
+<script src="js/components/popover.js"></script>
 <script src="js/pages/planner.js"></script>
 </body>
 </html>
