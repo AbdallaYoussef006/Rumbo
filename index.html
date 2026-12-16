@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- same smooth page change as the rest of the site (without this, leaving another page for this one cancels its animation) -->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumbo — Travel &amp; Tours</title>
 <meta name="description" content="Rumbo — discover, compare and plan the best experiences in 40 cities.">
@@ -28,15 +30,17 @@
 
     <div class="sp-actions sp-in">
       <a class="sp-btn sp-btn--primary" href="login.html">
-        Login
+        <span data-i18n="spLogin">Login</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="sp-btn sp-btn--ghost" href="home.html">Browse as a Guest</a>
-      <p class="sp-small">New here? <a class="sp-link" href="signup.html">Sign up</a></p>
+      <a class="sp-btn sp-btn--ghost" href="home.html" data-i18n="spGuest">Browse as a Guest</a>
+      <p class="sp-small"><span data-i18n="spNew">New here?</span> <a class="sp-link" href="signup.html" data-i18n="spSignup">Sign up</a></p>
     </div>
   </div>
 </main>
 
+<script src="js/core/locale.js"></script>
+<script>Locale.apply();</script>
 <script src="js/features/firebase-config.js"></script>
 <script src="js/features/auth.js"></script>
 </body>

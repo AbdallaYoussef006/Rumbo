@@ -19,7 +19,7 @@
   function currentUser() { try { return JSON.parse(localStorage.getItem('rumbo:user')); } catch { return null; } }
   function userChip() {
     const u = currentUser();
-    if (!u) return `<a class="sign-in-link hide-md nav-ic" href="index.html#login">${ICON.user}<span>${t('signIn')}</span></a>`;
+    if (!u) return `<a class="sign-in-link hide-md nav-ic" href="index.html#login" title="${t('signIn')}">${ICON.user}<span>${t('signIn')}</span></a>`;
     const initial = esc((u.name || u.email || '?').trim().charAt(0).toUpperCase());
     const pic = u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
     return `<span class="user-chip" title="${esc(u.email)}"><span class="user-chip__avatar">${initial}${pic}</span>` +
@@ -48,10 +48,11 @@
         <nav class="nav">
           ${App.localeButton()}
           ${App.themeSwitch()}
-          <a class="hide-md nav-ic" href="home.html?city=${city}#destinations">${ICON.plane}<span>${t('destinations')}</span></a>
-          <a class="hide-md nav-ic" href="planner.html">${ICON.calendar}<span>${t('planner')}</span></a>
+          <span class="nav-break" aria-hidden="true"></span>
+          <a class="hide-md nav-ic" href="home.html?city=${city}#destinations" title="${t('destinations')}">${ICON.plane}<span>${t('destinations')}</span></a>
+          <a class="hide-md nav-ic" href="planner.html${params.get('city') ? `?city=${city}` : ''}" title="${t('planner')}">${ICON.calendar}<span>${t('planner')}</span></a>
           <a class="fav-link" href="my-trip.html" title="${t('myTrip')}">${ICON.heart}<span class="fav-count" id="fav-count">0</span></a>
-          <a class="fav-link cart-link" href="cart.html" title="Cart">${ICON.cart}<span class="fav-count" id="cart-count">0</span></a>
+          <a class="fav-link cart-link" href="cart.html" title="${t('cartTitle')}">${ICON.cart}<span class="fav-count" id="cart-count">0</span></a>
           ${userChip()}
         </nav>
       </div>`;

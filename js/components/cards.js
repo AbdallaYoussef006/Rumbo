@@ -32,7 +32,7 @@
         <div class="price">
           ${t('from')} ${deal ? `<s>${App.money(e.price.original)}</s>` : ''}<strong>${TravelDB.formatPrice(e.price)}</strong>${deal ? `<span class="off">${t('save', { n: e.price.discountPercent })}</span>` : ''}
         </div>
-        ${e.price.from == null ? '' : `<button class="card-cart ${window.Cart && Cart.has(e.id) ? 'in-cart' : ''}" data-cart-add="${e.id}">${window.Cart && Cart.has(e.id) ? 'In cart ✓' : 'Add to cart'}</button>`}
+        ${e.price.from == null ? '' : `<button class="card-cart ${window.Cart && Cart.has(e.id) ? 'in-cart' : ''}" data-cart-add="${e.id}">${window.Cart && Cart.has(e.id) ? t('inCart') : t('addCart')}</button>`}
       </article>`;
   }
 

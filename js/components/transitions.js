@@ -10,6 +10,11 @@
  * Switch: App.fx.transitions (js/core/fx.js) · timing: css/components/effects.css
  */
 (function (App) {
+  // a transition cut short (a quick second click, skipTransition) rejects its promises — that's normal, so don't report it as an error
+  const quiet = (vt) => { if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach((pr) => pr && pr.catch(() => {})); };
+  window.addEventListener('pageswap', (e) => quiet(e.viewTransition));
+  window.addEventListener('pagereveal', (e) => quiet(e.viewTransition));
+
   // switched off → cancel the browser's transition so pages change instantly, like before
   if (!App.fx || !App.fx.transitions) {
     window.addEventListener('pageswap', (e) => { if (e.viewTransition) e.viewTransition.skipTransition(); });
@@ -45,6 +50,6 @@
         if (onScreen) mark(photoOf(onScreen), NAME);
       }
     } catch { /* older browser: plain cross-fade */ }
-    e.viewTransition.finished.finally(clear);
+    e.viewTransition.finished.catch(() => {}).finally(clear);
   });
 })(window.App);

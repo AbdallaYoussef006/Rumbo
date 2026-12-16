@@ -341,7 +341,7 @@
     ev.preventDefault(); ev.stopPropagation();
     const r = Cart.add(btn.dataset.cartAdd, { qty: btn.dataset.qty, date: btn.dataset.date || null });
     btn.classList.toggle('in-cart', r.ok);
-    if (r.ok && btn.classList.contains('card-cart')) btn.textContent = 'In cart ✓';
+    if (r.ok && btn.classList.contains('card-cart')) btn.textContent = global.App && App.t ? App.t('inCart') : 'In cart ✓';
   });
 
   if (global.App) global.App.cart = Cart;

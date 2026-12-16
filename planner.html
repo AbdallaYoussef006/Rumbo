@@ -19,18 +19,18 @@
 <main class="wrap">
   <div class="page-head">
     <h1 data-i18n="planner">Trip planner</h1>
-    <p>Pick a city, how many days and your budget — we'll build a day-by-day plan from the best-rated experiences.</p>
+    <p data-i18n="plSub">Pick a city, how many days and your budget — we'll build a day-by-day plan from the best-rated experiences.</p>
   </div>
 
   <form class="pl-bar" id="pl-form" autocomplete="off">
     <div class="pl-field" id="pl-city-field">
-      <span class="pl-field__label">City</span>
+      <span class="pl-field__label" data-i18n="plCity">City</span>
       <!-- glass list (js/components/popover.js); the hidden select keeps the value -->
       <button type="button" id="pl-city-btn" class="pl-control pl-pick" aria-haspopup="listbox" aria-expanded="false"><span id="pl-city-label"></span><svg class="pl-pick__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <select id="pl-city" tabindex="-1" aria-hidden="true" hidden></select>
     </div>
     <div class="pl-field">
-      <span class="pl-field__label">Days</span>
+      <span class="pl-field__label" data-i18n="plDays">Days</span>
       <div class="pl-stepper">
         <button type="button" id="pl-minus" aria-label="Fewer days">−</button>
         <b id="pl-days-text">3 days</b>
@@ -38,10 +38,10 @@
       </div>
     </div>
     <label class="pl-field">
-      <span class="pl-field__label">Budget per person</span>
+      <span class="pl-field__label" data-i18n="plBudget">Budget per person</span>
       <span class="pl-money"><span id="pl-cur">$</span><input id="pl-budget" class="pl-control" type="number" min="1" step="any" inputmode="decimal" aria-label="Budget per person"><small id="pl-cur-code">USD</small></span>
     </label>
-    <button class="pl-go" type="submit">Build my plan</button>
+    <button class="pl-go" type="submit" data-i18n="plBuild">Build my plan</button>
   </form>
   <div class="pl-presets" id="pl-presets" aria-label="Budget presets"></div>
 

@@ -37,6 +37,20 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
+  // keyboard: ↓ / ↑ move through the results, Enter opens the highlighted one (or the first)
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'search-input' || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+    const box = $('#search-results');
+    const items = box && box.classList.contains('open') ? [...box.querySelectorAll('.sr-item')] : [];
+    if (!items.length) return;
+    e.preventDefault();
+    let i = items.findIndex((x) => x.classList.contains('is-active'));
+    if (e.key === 'Enter') { location.href = items[Math.max(i, 0)].href; return; }
+    i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i <= 0 ? items.length - 1 : i - 1);
+    items.forEach((x, k) => x.classList.toggle('is-active', k === i));
+    items[i].scrollIntoView({ block: 'nearest' });
+  });
+
   App.search = { render, close };
   App.closeSearch = close;   // short name used by pages
 })(window.App);

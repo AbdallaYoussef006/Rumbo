@@ -181,9 +181,9 @@
     return D.map((d) => {
       const dayItems = [...d.day].sort((a, b) => (a.late - b.late) || (b.score - a.score));   // sights first, cruises / views later
       const items = [];
-      if (d.full) items.push({ c: d.full, slot: 'Full day' });
-      dayItems.forEach((c, i) => items.push({ c, slot: dayItems.length === 1 ? (c.late ? 'Afternoon' : 'Morning') : (i === 0 ? 'Morning' : 'Afternoon') }));
-      if (d.evening) items.push({ c: d.evening, slot: 'Evening' });
+      if (d.full) items.push({ c: d.full, slot: 'fullDay' });
+      dayItems.forEach((c, i) => items.push({ c, slot: dayItems.length === 1 ? (c.late ? 'afternoon' : 'morning') : (i === 0 ? 'morning' : 'afternoon') }));
+      if (d.evening) items.push({ c: d.evening, slot: 'evening' });
       return { items, total: items.reduce((s, it) => s + it.c.price, 0), score: items.reduce((s, it) => s + it.c.score, 0) };
     }).sort((a, b) => (b.items.length ? 1 : 0) - (a.items.length ? 1 : 0) || b.score - a.score);   // best days first, free days last
   }
@@ -199,7 +199,7 @@
     const { $, esc, fav, money } = App;
     const L = window.Locale;
     const rate = L.RATES[L.currency] || 1;
-    const PRESETS = [{ name: 'Tight', perDay: 40 }, { name: 'Comfortable', perDay: 90 }, { name: 'Splurge', perDay: 180 }];   // USD per day
+    const PRESETS = [{ name: 'tight', perDay: 40 }, { name: 'comfortable', perDay: 90 }, { name: 'splurge', perDay: 180 }];   // USD per day
 
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
     const saved = read('rumbo:planner');
@@ -222,7 +222,9 @@
       const p = 10 ** (Math.floor(Math.log10(v)) - 1);
       return Math.round(v / p) * p;
     };
-    const dayWord = (n) => `${n} day${n === 1 ? '' : 's'}`;
+    const t = App.t;
+    const dayWord = (n) => (n === 1 ? t('day1') : t('dayN', { n }));
+    const expWord = (n) => (n === 1 ? t('exp1') : t('expN', { n }));
     const dateOf = (i) => {
       if (!trip.date) return '';
       const d = new Date(trip.date + 'T12:00');
@@ -238,6 +240,9 @@
     $('#pl-city').innerHTML = cities.map((c) => `<option value="${c.id}">${esc(c.name)}, ${esc(c.country)}</option>`).join('');
     $('#pl-cur').textContent = L.symbol(L.currency) || L.currency;
     $('#pl-cur-code').textContent = L.currency;
+    $('#pl-minus').setAttribute('aria-label', t('plFewer'));
+    $('#pl-plus').setAttribute('aria-label', t('plMore'));
+    $('#pl-budget').setAttribute('aria-label', t('plBudget'));
 
     function paintForm() {
       $('#pl-city').value = state.city;
@@ -248,7 +253,7 @@
       $('#pl-plus').disabled = state.days >= MAX_DAYS;
       if (document.activeElement !== $('#pl-budget')) $('#pl-budget').value = localNice(state.budget);
       $('#pl-presets').innerHTML = PRESETS.map((p) =>
-        `<button type="button" class="chip ${state.perDay === p.perDay ? 'on' : ''}" data-perday="${p.perDay}">${p.name} · ${money(p.perDay, true)}/day</button>`).join('');
+        `<button type="button" class="chip ${state.perDay === p.perDay ? 'on' : ''}" data-perday="${p.perDay}">${t(p.name)} · ${t('perDay', { p: money(p.perDay, true) })}</button>`).join('');
     }
 
     function setCity(id) { state.city = id; App.cityPicker.set(id); run(); }
@@ -260,7 +265,7 @@
       if (e.target.closest('.gp-panel')) return;
       if ($('#pl-city-field').classList.contains('is-open')) { App.popover.close(); return; }   // second click closes it
       App.popover.list($('#pl-city-field'), {
-        label: 'City', value: state.city,
+        label: t('plCity'), value: state.city,
         options: cities.map((c) => ({ value: c.id, label: `${c.name}, ${c.country}` })),
         onSelect: (id) => { if (id !== state.city) setCity(id); },
       });
@@ -293,36 +298,36 @@
 
     function render(plan) {
       const city = TravelDB.city(state.city);
-      document.title = `${dayWord(state.days)} in ${city.name} — Rumbo`;
+      document.title = `${t('plTitle', { days: dayWord(state.days), city: city.name })} — Rumbo`;
 
       if (!plan.count) {
         $('#plan').innerHTML = `
           <div class="notice">
-            <h2>${plan.poolSize ? 'That budget is too low for a plan' : 'No plan available yet'}</h2>
+            <h2>${plan.poolSize ? t('plTooLow') : t('plNone')}</h2>
             <p>${plan.poolSize
-              ? `The cheapest top-rated experience in ${esc(city.name)} starts at <b>${money(plan.cheapest)}</b> per person. Try a higher budget.`
-              : `We don't have enough rated experiences in ${esc(city.name)} yet. Try another city.`}</p>
+              ? t('plCheapest', { city: esc(city.name), p: `<b>${money(plan.cheapest)}</b>` })
+              : t('plNoData', { city: esc(city.name) })}</p>
           </div>`;
         return;
       }
 
       const note = plan.reason === 'budget'
-        ? `Your budget covers ${plan.count} experience${plan.count === 1 ? '' : 's'}. Raise it a little to fill the open slots with more top-rated ones.`
+        ? t('plNoteBudget', { exp: expWord(plan.count) })
         : plan.reason === 'supply'
-          ? `That's every top-rated experience we have for ${esc(city.name)} that fits${plan.openDays ? ` — ${plan.openDays === 1 ? 'one day is' : plan.openDays + ' days are'} left free to explore` : ''}. Try fewer days for a fuller plan.`
+          ? t('plNoteSupply', { city: esc(city.name) })
           : '';
 
       $('#plan').innerHTML = `
         <div class="trip-sum pl-sum">
-          <div><b>${plan.count}</b>experience${plan.count === 1 ? '' : 's'} in ${dayWord(state.days)}</div>
-          <div><b>${money(plan.total)}</b>per person · budget ${money(plan.budget, true)}</div>
-          <div><b>${money(Math.max(0, plan.left))}</b>left over</div>
-          <div><b>${plan.avgRating.toFixed(1)} ★</b>average rating</div>
-          <button class="btn pl-save" id="pl-save" type="button">${App.ICON.heart}<span>Save plan to My trip</span></button>
+          <div><b>${plan.count}</b>${t('plCountIn', { exp: expWord(plan.count).replace(String(plan.count), '').replace(/^[\s:]+|[\s:]+$/g, ''), days: dayWord(state.days) })}</div>
+          <div><b>${money(plan.total)}</b>${t('plPerPerson', { p: money(plan.budget, true) })}</div>
+          <div><b>${money(Math.max(0, plan.left))}</b>${t('plLeft')}</div>
+          <div><b>${plan.avgRating.toFixed(1)} ★</b>${t('plAvg')}</div>
+          <button class="btn pl-save" id="pl-save" type="button">${App.ICON.heart}<span>${t('plSave')}</span></button>
         </div>
         ${note ? `<p class="pl-note">${note}</p>` : ''}
         ${plan.days.map((d, i) => dayHtml(d, i, city)).join('')}
-        <p class="pl-fine">Prices are per person, "from" prices in USD shown in your currency, and may change. Plans use the best-rated experiences — weighed by how many travelers reviewed them.</p>`;
+        <p class="pl-fine">${t('plFine')}</p>`;
 
       $('#pl-save').addEventListener('click', (e) => savePlan(e.currentTarget, plan));
     }
@@ -330,15 +335,15 @@
     function dayHtml(d, i, city) {
       const date = dateOf(i);
       const meta = d.items.length
-        ? `${date ? date + ' · ' : ''}${d.items.length} experience${d.items.length === 1 ? '' : 's'} · ${money(d.total)}`
-        : `${date ? date + ' · ' : ''}Free day`;
+        ? `${date ? date + ' · ' : ''}${expWord(d.items.length)} · ${money(d.total)}`
+        : `${date ? date + ' · ' : ''}${t('freeDay')}`;
       const body = d.items.length
         ? `<div class="grid pl-grid">${d.items.map((it) => `
-            <div class="pl-slot"><span class="pl-slot__label">${it.slot}</span>${App.experienceCard(it.c.e)}</div>`).join('')}</div>`
-        : `<div class="pl-free"><b>Nothing booked — wander at your own pace.</b>
-             <span>Leave it open, or browse more things to do in ${esc(city.name)}.</span>
-             <a class="btn btn--ghost" href="home.html?city=${city.id}#all">Browse experiences</a></div>`;
-      return `<section class="pl-day"><div class="sec-head"><div><h2>Day ${i + 1}</h2><p>${esc(meta)}</p></div></div>${body}</section>`;
+            <div class="pl-slot"><span class="pl-slot__label">${t(it.slot)}</span>${App.experienceCard(it.c.e)}</div>`).join('')}</div>`
+        : `<div class="pl-free"><b>${t('plFreeT')}</b>
+             <span>${t('plFreeP', { city: esc(city.name) })}</span>
+             <a class="btn btn--ghost" href="home.html?city=${city.id}#all">${t('browse')}</a></div>`;
+      return `<section class="pl-day"><div class="sec-head"><div><h2>${t('dayX', { n: i + 1 })}</h2><p>${esc(meta)}</p></div></div>${body}</section>`;
     }
 
     function savePlan(btn, plan) {
@@ -346,7 +351,7 @@
       plan.days.forEach((d) => d.items.forEach((it) => { if (!fav.has(it.c.e.id)) fav.toggle(it.c.e.id); }));
       document.querySelectorAll('#plan [data-fav]').forEach((b) => b.classList.add('on'));
       btn.dataset.done = '1';
-      btn.querySelector('span').textContent = 'Saved · View my trip';
+      btn.querySelector('span').textContent = t('plSaved');
     }
 
     run();
