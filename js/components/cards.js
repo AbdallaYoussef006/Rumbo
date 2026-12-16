@@ -32,6 +32,7 @@
         <div class="price">
           ${t('from')} ${deal ? `<s>${App.money(e.price.original)}</s>` : ''}<strong>${TravelDB.formatPrice(e.price)}</strong>${deal ? `<span class="off">${t('save', { n: e.price.discountPercent })}</span>` : ''}
         </div>
+        ${e.price.from == null ? '' : `<button class="card-cart ${window.Cart && Cart.has(e.id) ? 'in-cart' : ''}" data-cart-add="${e.id}">${window.Cart && Cart.has(e.id) ? 'In cart ✓' : 'Add to cart'}</button>`}
       </article>`;
   }
 
@@ -63,7 +64,7 @@
 
   // open an experience when its card is clicked (the heart inside is handled by favorites.js)
   document.addEventListener('click', (ev) => {
-    if (ev.target.closest('[data-fav]')) return;
+    if (ev.target.closest('[data-fav], [data-cart-add]')) return;
     const exp = ev.target.closest('[data-exp]');
     if (exp) location.href = `experience.html?id=${exp.dataset.exp}${exp.dataset.city ? `&city=${exp.dataset.city}` : ''}`;
   });

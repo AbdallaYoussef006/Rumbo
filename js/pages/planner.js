@@ -241,6 +241,8 @@
 
     function paintForm() {
       $('#pl-city').value = state.city;
+      const c = TravelDB.city(state.city);
+      $('#pl-city-label').textContent = c ? `${c.name}, ${c.country}` : '';
       $('#pl-days-text').textContent = dayWord(state.days);
       $('#pl-minus').disabled = state.days <= 1;
       $('#pl-plus').disabled = state.days >= MAX_DAYS;
@@ -253,6 +255,18 @@
     function setDays(n) { state.days = clampDays(n); if (state.perDay) state.budget = state.perDay * state.days; run(); }
 
     $('#pl-city').addEventListener('change', (e) => setCity(e.target.value));
+    // the city box opens the site's frosted-glass list (same as the home search) instead of the browser's dropdown
+    $('#pl-city-field').addEventListener('click', (e) => {
+      if (e.target.closest('.gp-panel')) return;
+      if ($('#pl-city-field').classList.contains('is-open')) { App.popover.close(); return; }   // second click closes it
+      App.popover.list($('#pl-city-field'), {
+        label: 'City', value: state.city,
+        options: cities.map((c) => ({ value: c.id, label: `${c.name}, ${c.country}` })),
+        onSelect: (id) => { if (id !== state.city) setCity(id); },
+      });
+      const panel = document.querySelector('.gp-panel'), sel = panel && panel.querySelector('.gp-opt[aria-selected="true"]');
+      if (sel) panel.scrollTop = sel.offsetTop - panel.clientHeight / 2 + sel.offsetHeight / 2;   // show the current city
+    });
     $('#pl-minus').addEventListener('click', () => setDays(state.days - 1));
     $('#pl-plus').addEventListener('click', () => setDays(state.days + 1));
     $('#pl-budget').addEventListener('input', (e) => {

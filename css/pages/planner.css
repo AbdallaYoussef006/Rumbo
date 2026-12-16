@@ -17,7 +17,11 @@
 .pl-field:focus-within{box-shadow:0 0 0 2px var(--brand)}
 .pl-field__label{font-size:12px;font-weight:600;color:var(--ink-3)}
 .pl-control{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:0}
-select.pl-control{cursor:pointer;text-overflow:ellipsis}
+.pl-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
+.pl-pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-pick__chev{flex:none;color:var(--ink-3);transition:transform .2s}
+#pl-city-field.is-open{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#pl-city-field.is-open .pl-pick__chev{transform:rotate(180deg)}
 .pl-control::-webkit-outer-spin-button,.pl-control::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pl-control[type=number]{-moz-appearance:textfield;appearance:textfield}
 .pl-money{display:flex;align-items:baseline;gap:4px;font-size:15px;font-weight:700;color:var(--ink)}

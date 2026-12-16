@@ -7,7 +7,7 @@
  *     overPhoto     CSS selector of a hero photo (home page): the bar is clear glass
  *                   with white text until the photo is scrolled past
  *
- * Contains: logo (→ splash screen) · city picker (city-picker.js) · live search · language & currency ·
+ * Contains: logo (→ home page) · city picker (city-picker.js) · live search · language & currency ·
  * light/dark switch · Destinations · Trip planner · favourites counter · Sign in / user.
  * Uses: city-picker.js, search.js, locale-picker.js, theme-switch.js, favorites.js
  * Styles: css/components/header.css · Owner: UI — Boudy · logic — Functionality team (Members 2 & 3)
@@ -38,7 +38,7 @@
     header.className = 'header';
     header.innerHTML = `
       <div class="wrap header__row">
-        <a class="logo" href="index.html" aria-label="Rumbo — Travel &amp; Tours, back to the start screen" title="Back to the start screen"><img class="logo__img" src="assets/logo/rumbo-logo-blue-framed.png" alt="Rumbo — Travel &amp; Tours" width="131" height="44"></a>
+        <a class="logo" href="home.html?city=${city}" aria-label="Rumbo — Travel &amp; Tours, home" title="Home"><img class="logo__img" src="assets/logo/rumbo-logo-blue-framed.png" alt="Rumbo — Travel &amp; Tours" width="131" height="44"></a>
         ${App.cityPicker.markup(city)}
         <div class="search">
           ${ICON.search}
@@ -51,6 +51,7 @@
           <a class="hide-md nav-ic" href="home.html?city=${city}#destinations">${ICON.plane}<span>${t('destinations')}</span></a>
           <a class="hide-md nav-ic" href="planner.html">${ICON.calendar}<span>${t('planner')}</span></a>
           <a class="fav-link" href="my-trip.html" title="${t('myTrip')}">${ICON.heart}<span class="fav-count" id="fav-count">0</span></a>
+          <a class="fav-link cart-link" href="cart.html" title="Cart">${ICON.cart}<span class="fav-count" id="cart-count">0</span></a>
           ${userChip()}
         </nav>
       </div>`;
@@ -90,6 +91,7 @@
       update();
     }
     App.updateFavCount();
+    if (window.Cart) Cart.updateCount();
   }
 
   App.renderHeader = renderHeader;

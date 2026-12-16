@@ -73,7 +73,8 @@ App.start(() => {
           ${deal ? `<div class="off" style="margin:6px 0 0">Save ${e.price.discountPercent}% today</div>` : ''}
         </div>
         <button class="btn btn--ghost ${fav.has(e.id) ? 'on' : ''}" id="save-btn">${ICON.heart}<span>${fav.has(e.id) ? 'Saved to my trip' : 'Save to my trip'}</span></button>
-        <a class="btn" href="my-trip.html">View my trip</a>
+        <button class="btn" id="cart-btn">${ICON.cart}<span></span></button>
+        <a class="btn btn--ghost" href="my-trip.html">View my trip</a>
         <small>Prices are per person in USD and may change. ${e.freeCancellation ? 'Free cancellation available.' : ''}</small>
       </aside>
     </div>
@@ -83,6 +84,15 @@ App.start(() => {
       <div class="sec-head"><div><h2>More ${esc((e.category || 'experiences').toLowerCase())} in ${esc(city.name)}</h2><p>Top rated in the same category</p></div></div>
       <div class="grid">${similar.map(experienceCard).join('')}</div>
     </section>` : ''}`;
+
+  const cartBtn = $('#cart-btn');
+  const paintCart = () => {
+    const line = Cart.get(e.id);
+    cartBtn.querySelector('span').textContent = e.price.from == null ? 'Unavailable' : line ? `In cart (${line.qty}) · Go to cart` : 'Add to cart';
+    cartBtn.disabled = e.price.from == null;
+  };
+  cartBtn.addEventListener('click', () => { if (Cart.has(e.id)) location.href = 'cart.html'; else Cart.add(e.id); });
+  Cart.on(paintCart); paintCart();
 
   const btn = $('#save-btn');
   const paint = (on) => { btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? 'Saved to my trip' : 'Save to my trip'; };
