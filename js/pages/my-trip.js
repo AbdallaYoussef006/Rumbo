@@ -5,7 +5,7 @@
  * Owner: Functionality team (Members 2 & 3)
  */
 App.start(() => {
-  const { $, fav, experienceCard } = App;
+  const { $, fav, experienceCard, t, esc } = App;
   App.renderHeader();
   App.renderFooter();
 
@@ -15,9 +15,9 @@ App.start(() => {
       $('#summary').innerHTML = '';
       $('#list').innerHTML = `
         <div class="notice">
-          <h2>No saved experiences yet</h2>
-          <p>Tap the heart on any experience to save it here and build your trip.</p>
-          <a class="btn" href="home.html">Find experiences</a>
+          <h2>${t('tripEmpty')}</h2>
+          <p>${t('tripEmptyP')}</p>
+          <a class="btn" href="home.html">${t('findExp')}</a>
         </div>`;
       return;
     }
@@ -25,9 +25,9 @@ App.start(() => {
     const cities = [...new Set(items.map((e) => TravelDB.city(e.cityId).name))];
     $('#summary').innerHTML = `
       <div class="trip-sum">
-        <div><b>${items.length}</b>saved experience${items.length === 1 ? '' : 's'}</div>
-        <div><b>${App.money(total)}</b>total per person (from)</div>
-        <div><b>${cities.length}</b>${cities.length === 1 ? 'city' : 'cities'}: ${cities.join(', ')}</div>
+        <div><b>${items.length}</b>${items.length === 1 ? t('tripSaved1') : t('tripSavedN')}</div>
+        <div><b>${App.money(total)}</b>${t('tripTotal')}</div>
+        <div><b>${cities.length}</b>${cities.length === 1 ? t('tripCity1') : t('tripCityN')}: ${cities.map(esc).join(', ')}</div>
       </div>`;
     $('#list').innerHTML = `<div class="grid">${items.map(experienceCard).join('')}</div>`;
   }

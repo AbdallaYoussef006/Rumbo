@@ -11,6 +11,8 @@
   let fb = null;                 // firebase auth instance once loaded
   let mode = 'signin';
   let lastFocus = null;
+  // texts in the chosen language (js/core/locale.js); English if that file isn't loaded
+  const T = (key, fallback) => (window.Locale ? Locale.t(key) : fallback);
 
   const ICON = {
     at: '<svg height="20" viewBox="0 0 32 32" width="20" aria-hidden="true"><path d="m30.853 13.87a15 15 0 0 0 -29.729 4.082 15.1 15.1 0 0 0 12.876 12.918 15.6 15.6 0 0 0 2.016.13 14.85 14.85 0 0 0 7.715-2.145 1 1 0 1 0 -1.031-1.711 13.007 13.007 0 1 1 5.458-6.529 2.149 2.149 0 0 1 -4.158-.759v-10.856a1 1 0 0 0 -2 0v1.726a8 8 0 1 0 .2 10.325 4.135 4.135 0 0 0 7.83.274 15.2 15.2 0 0 0 .823-7.455zm-14.853 8.13a6 6 0 1 1 6-6 6.006 6.006 0 0 1 -6 6z"/></svg>',
@@ -31,29 +33,29 @@
     <form class="form" id="auth-form" role="dialog" aria-modal="true" aria-labelledby="auth-title" novalidate>
       <div class="auth-head">
         <img src="assets/logo/rumbo-logo-blue-framed.png" alt="Rumbo — Travel &amp; Tours">
-        <button type="button" class="auth-close" id="auth-close" aria-label="Close">${ICON.close}</button>
+        <button type="button" class="auth-close" id="auth-close" aria-label="${T('close', 'Close')}">${ICON.close}</button>
       </div>
       <h2 class="auth-title" id="auth-title"></h2>
       <p class="auth-sub" id="auth-sub"></p>
 
-      <div class="flex-column" data-only="signup"><label for="auth-name">Full name</label></div>
-      <div class="inputForm" data-only="signup">${ICON.user}<input id="auth-name" type="text" class="input" placeholder="Enter your Name" autocomplete="name"></div>
+      <div class="flex-column" data-only="signup"><label for="auth-name">${T('auName', 'Full name')}</label></div>
+      <div class="inputForm" data-only="signup">${ICON.user}<input id="auth-name" type="text" class="input" placeholder="${T('auPhName', 'Enter your name')}" autocomplete="name"></div>
 
-      <div class="flex-column"><label for="auth-email">Email</label></div>
-      <div class="inputForm">${ICON.at}<input id="auth-email" type="email" class="input" placeholder="Enter your Email" autocomplete="email"></div>
+      <div class="flex-column"><label for="auth-email">${T('auEmail', 'Email')}</label></div>
+      <div class="inputForm">${ICON.at}<input id="auth-email" type="email" class="input" placeholder="${T('auPhEmail', 'Enter your email')}" autocomplete="email"></div>
 
-      <div class="flex-column"><label for="auth-pass">Password</label></div>
-      <div class="inputForm">${ICON.lock}<input id="auth-pass" type="password" class="input" placeholder="Enter your Password" autocomplete="current-password">
-        <button type="button" class="eye" id="auth-eye" aria-label="Show password">${ICON.eye}</button></div>
+      <div class="flex-column"><label for="auth-pass">${T('auPass', 'Password')}</label></div>
+      <div class="inputForm">${ICON.lock}<input id="auth-pass" type="password" class="input" placeholder="${T('auPhPass', 'Enter your password')}" autocomplete="current-password">
+        <button type="button" class="eye" id="auth-eye" aria-label="${T('auShowPass', 'Show password')}">${ICON.eye}</button></div>
 
       <div class="flex-row" data-only="signin">
-        <div><label><input type="checkbox" id="auth-remember" checked> Remember me</label></div>
-        <button type="button" class="span" id="auth-forgot">Forgot password?</button>
+        <div><label><input type="checkbox" id="auth-remember" checked> ${T('auRemember', 'Remember me')}</label></div>
+        <button type="button" class="span" id="auth-forgot">${T('auForgot', 'Forgot password?')}</button>
       </div>
 
       <button class="button-submit" id="auth-submit" type="submit"></button>
       <p class="p"><span id="auth-switch-text"></span> <button type="button" class="span" id="auth-switch"></button></p>
-      <p class="p line">Or With</p>
+      <p class="p line">${T('auOr', 'Or with')}</p>
       <div class="flex-row socials">
         <button type="button" class="btn google" id="auth-google">${ICON.google} Google</button>
         <button type="button" class="btn apple" id="auth-apple">${ICON.apple} Apple</button>
@@ -67,11 +69,11 @@
   function setMode(m) {
     mode = m === 'signup' ? 'signup' : 'signin';
     overlay.querySelectorAll('[data-only]').forEach((el) => { el.style.display = el.dataset.only === mode ? '' : 'none'; });
-    $('auth-title').textContent = mode === 'signin' ? 'Welcome back' : 'Create your account';
-    $('auth-sub').textContent = mode === 'signin' ? 'Sign in to see your saved trips and plans.' : 'Save trips and plans across all your devices.';
-    $('auth-submit').textContent = mode === 'signin' ? 'Sign In' : 'Sign Up';
-    $('auth-switch-text').textContent = mode === 'signin' ? "Don't have an account?" : 'Already have an account?';
-    $('auth-switch').textContent = mode === 'signin' ? 'Sign Up' : 'Sign In';
+    $('auth-title').textContent = mode === 'signin' ? T('auWelcome', 'Welcome back') : T('auCreate', 'Create your account');
+    $('auth-sub').textContent = mode === 'signin' ? T('auWelcomeP', 'Sign in to see your saved trips and plans.') : T('auCreateP', 'Save trips and plans across all your devices.');
+    $('auth-submit').textContent = mode === 'signin' ? T('auSignIn', 'Sign In') : T('auSignUp', 'Sign Up');
+    $('auth-switch-text').textContent = mode === 'signin' ? T('auNoAcc', "Don't have an account?") : T('auHaveAcc', 'Already have an account?');
+    $('auth-switch').textContent = mode === 'signin' ? T('auSignUp', 'Sign Up') : T('auSignIn', 'Sign In');
     $('auth-pass').autocomplete = mode === 'signin' ? 'current-password' : 'new-password';
     status('');
     overlay.querySelectorAll('.inputForm').forEach((f) => f.classList.remove('invalid'));
@@ -107,7 +109,7 @@
     const p = $('auth-pass'); const show = p.type === 'password';
     p.type = show ? 'text' : 'password';
     $('auth-eye').innerHTML = show ? ICON.eyeOff : ICON.eye;
-    $('auth-eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    $('auth-eye').setAttribute('aria-label', show ? T('auHidePass', 'Hide password') : T('auShowPass', 'Show password'));
   });
 
   // Buttons / links that open the popup: href="#login" or href="#signup"
@@ -183,7 +185,7 @@
     if (mode === 'signup') mark('auth-name', !$('auth-name').value.trim());
     mark('auth-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('auth-email').value.trim()));
     mark('auth-pass', $('auth-pass').value.length < 6);
-    if (!ok) status(mode === 'signup' ? 'Please enter your name, a valid email and a password of at least 6 characters.' : 'Please enter a valid email and your password (at least 6 characters).', 'error');
+    if (!ok) status(mode === 'signup' ? T('auCheckUp', 'Please enter your name, a valid email and a password of at least 6 characters.') : T('auCheckIn', 'Please enter a valid email and your password (at least 6 characters).'), 'error');
     return ok;
   }
 
@@ -191,7 +193,7 @@
     e.preventDefault();
     if (!validate()) return;
     if (!ready(mode === 'signin' ? 'Signing in' : 'Signing up')) return;
-    const btn = $('auth-submit'); btn.disabled = true; status('Please wait…');
+    const btn = $('auth-submit'); btn.disabled = true; status(T('auWait', 'Please wait…'));
     try {
       const a = await auth();
       const email = $('auth-email').value.trim(), pass = $('auth-pass').value;
