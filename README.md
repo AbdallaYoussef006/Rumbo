@@ -7,7 +7,7 @@
 Software Engineering course project · Nile University
 Plain HTML / CSS / JavaScript
 
-**Live demo:** https://rumbo-travel.pages.dev  ·  also on GitHub Pages: https://abdallayoussef006.github.io/Rumbo/
+**Live web:** https://rumbo-travel.pages.dev  ·  also on GitHub Pages: https://abdallayoussef006.github.io/Rumbo/
 
 ---
 
