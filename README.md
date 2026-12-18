@@ -15,9 +15,9 @@ Plain HTML / CSS / JavaScript
 
 | How | Steps |
 |---|---|
-| **Quickest** | Download the repo and double-click `index.html` (the start screen). Everything works offline except sign-in. |
-| **Like the live site** | VS Code → **Live Server** → open `index.html`. |
-| **Live** | https://abdallayoussef006.github.io/Rumbo/ (GitHub Pages, from `main`). |
+| **With accounts saved in a file** (recommended) | Install [Node.js](https://nodejs.org) 18+, then in the Rumbo folder run `node server.js` and open **http://localhost:3000**. Accounts and bookings are saved in `data/accounts.json`. |
+| **Without the server** | Double-click `index.html`, or VS Code → **Live Server**. Everything works; accounts and bookings are saved in that browser only. |
+| **Live** | https://abdallayoussef006.github.io/Rumbo/ (GitHub Pages, from `main` — no server there, so accounts are saved in the browser). |
 
 Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets/` next to it.
 
@@ -30,7 +30,8 @@ Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets
 | Feature | Where |
 |---|---|
 | Real travel database — countries, cities, places and experiences, with a query helper (filter, sort, search) | `data/`, `js/core/travelDB.js` |
-| Start screen — Login · Browse as a Guest · Sign up, with a sign-in popup (email, Google, Apple — Firebase-ready) | `index.html`, `js/features/auth.js` |
+| Start screen — Login · Browse as a Guest · Sign up, with a sign-in popup | `index.html`, `js/features/auth.js` |
+| **Accounts** — sign up, sign in (with Remember me) and log out; accounts and bookings are saved in `data/accounts.json` by the Rumbo server | `server.js`, `js/features/accounts.js` |
 | Glass header — city picker, live search, navigation, favourites | `js/components/header.js`, `city-picker.js`, `search.js` |
 | Many languages and currencies, with price conversion | `js/core/locale.js`, `js/components/locale-picker.js` |
 | Light / dark mode with the plane switch | `js/components/theme-switch.js` |
@@ -38,7 +39,8 @@ Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets
 | Experience details — facts, features, map, booking box, similar experiences | `experience.html`, `js/pages/experience.js` |
 | Favourites and **My trip** — saved experiences, cities and the total price | `js/components/favorites.js`, `js/pages/my-trip.js` |
 | **Smart trip planner** — pick a city, days and a budget and get a day-by-day plan (morning, afternoon, evening) from the best-rated experiences | `planner.html`, `js/pages/planner.js` |
-| **Cart and checkout** — guests and a date for each experience, promo codes, undo, then Details and a ticket-style confirmation. Demo payment with Visa, Mastercard, PayPal or Google Pay: nothing is charged and card numbers are never saved | `cart.html`, `js/features/cart.js`, `js/pages/cart.js` |
+| **Cart and checkout** — guests and a date for each experience, promo codes, undo, then Details and a ticket-style confirmation. Demo payment with Visa, Mastercard, PayPal or Google Pay: nothing is charged and card numbers are never saved. You sign in before checking out | `cart.html`, `js/features/cart.js`, `js/pages/cart.js` |
+| **My bookings** — every booking of the account: totals, next trip, Upcoming / Past / All, and what was booked, for when, for how many and how it was paid | `bookings.html`, `js/pages/bookings.js` |
 | **3D globe** — every city on a turning globe, zoom, grouped pins, and a plane that flies to the chosen city | `js/components/globe.js` |
 | **Tilt cards** — cards lean toward the mouse with a moving shine | `js/components/tilt.js` |
 | **Hero parallax** — the photo and the glass panel move at different depths | `js/components/parallax.js` |
@@ -57,8 +59,10 @@ Rumbo/
 ├── my-trip.html      Saved favourites and total price
 ├── planner.html      Smart trip planner
 ├── cart.html         Cart and demo checkout
+├── bookings.html     My bookings — the account's booking history
 ├── about.html        About the project and the team
 ├── login.html, signup.html   Open the sign-in popup
+├── server.js         Runs the site and saves accounts + bookings (node server.js)
 │
 ├── css/
 │   ├── main.css      ← every page loads this one
@@ -69,10 +73,10 @@ Rumbo/
 ├── js/
 │   ├── core/         travelDB · locale · app · fx (effects switch)
 │   ├── components/   header · search · cards · globe · tilt …
-│   ├── features/     sign in / sign up (Firebase) · cart
+│   ├── features/     accounts · sign-in popup · cart
 │   └── pages/        one script per page
 │
-├── data/             The travel database
+├── data/             The travel database (+ accounts.json, made by server.js)
 ├── assets/           Photos, logos, backgrounds, payment logos
 ├── tests/            Automatic checks (GitHub Actions)
 └── .github/workflows/  ci.yml — the Actions workflow
@@ -87,7 +91,7 @@ Rumbo/
 On every push and every pull request, GitHub Actions runs `.github/workflows/ci.yml`:
 
 1. **JavaScript syntax check** — every `.js` file must load without errors.
-2. **Tests** — `tests/travelDB.test.js` checks loading, filters, sorting, search and prices; `tests/features.test.js` checks search, filters, price conversion in every currency, the cart's prices and promo codes, broken saved data, and that every city has its hero photo.
+2. **Tests** — `tests/travelDB.test.js` checks loading, filters, sorting, search and prices; `tests/features.test.js` checks search, filters, price conversion in every currency, the cart's prices and promo codes, broken saved data, and that every city has its hero photo; `tests/accounts.test.js` checks sign up, sign in, sign out and bookings without the server; `tests/server.test.js` starts `server.js` and checks that accounts and bookings are saved in the JSON file, come back when signing in from another browser, survive a restart, and that the file is never served.
 3. **Linked files exist** — `tests/check-files.mjs` checks that every page and stylesheet only links to files that exist.
 
 Run them yourself (Node.js 20+):
@@ -120,9 +124,31 @@ node tests/check-files.mjs
 
 ---
 
-## Accounts (Firebase)
+## Accounts and bookings
 
-Sign-in uses Firebase Authentication (free, no server). The setup steps are at the top of `js/features/firebase-config.js`. Until it is filled in, the popup explains that accounts aren't connected yet, and **Browse as a Guest** works fully.
+`server.js` (plain Node, nothing to install) serves the website and a small API that `js/features/accounts.js` uses. Everything is kept in **`data/accounts.json`**:
+
+```json
+{
+  "version": 1,
+  "users":    [ { "name": "…", "email": "…", "salt": "…", "hash": "…", "createdAt": "…" } ],
+  "bookings": { "email": [ { "id": "RB-…", "items": [ … ], "totals": { … }, "payment": { … } } ] },
+  "sessions": { "…": { "email": "…", "createdAt": "…" } }
+}
+```
+
+- **Passwords are never saved** — only a PBKDF2-SHA-256 hash with a random salt. Sign-in tokens are saved hashed too, and expire after 30 days.
+- Card payments keep only the brand and the last 4 digits.
+- The server never sends `data/accounts.json` (or `server.js`) to browsers, and `.gitignore` keeps it out of the repo.
+- You must sign in before checking out; each booking is saved to the account and shown on **My bookings**.
+- Without the server (GitHub Pages, Live Server, opening the files) the same features work, but the data is saved in that browser only.
+
+| API | Does |
+|---|---|
+| `POST /api/signup` · `POST /api/signin` | create an account / sign in → the account, a token and its bookings |
+| `GET /api/me` | the signed-in account and its bookings |
+| `POST /api/bookings` | save a booking to the signed-in account |
+| `POST /api/signout` | end the sign-in |
 
 ---
 
