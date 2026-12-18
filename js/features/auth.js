@@ -119,8 +119,21 @@
     e.preventDefault();
     open(/signup/.test(a.getAttribute('href')) ? 'signup' : 'signin');
   });
-  const fromHash = () => { if (location.hash === '#login') open('signin'); else if (location.hash === '#signup') open('signup'); };
+  const fromHash = () => {
+    if (location.hash === '#login') open('signin');
+    else if (location.hash === '#signup') open('signup');
+    else if (location.hash === '#logout') logOut();
+  };
   window.addEventListener('hashchange', fromHash);
+
+  /* Log out (the header's button sends people here as index.html#logout): forget the saved name and,
+     when Firebase is connected, really sign out of the account too. */
+  async function logOut() {
+    try { localStorage.removeItem('rumbo:user'); } catch (_) { /* ignore */ }
+    history.replaceState(null, '', location.pathname);
+    if (!configured) return;
+    try { await (await auth()).signOut(); } catch (_) { /* offline: the saved name is gone anyway */ }
+  }
   fromHash();
 
   /* ---------------- messages ---------------- */
