@@ -80,7 +80,10 @@
 .sign-in-link:hover{background:var(--brand-soft)}
 .user-chip{display:inline-flex;align-items:center;gap:8px;margin-left:4px}
 .user-chip__avatar{position:relative;width:32px;height:32px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;overflow:hidden}
-.user-chip__avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.user-chip__me{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:2px 10px 2px 2px;text-decoration:none;transition:background .15s}
+.header .nav a.user-chip__me{padding:2px 10px 2px 2px}
+.user-chip__me:hover{background:var(--glass-field,rgba(0,0,0,.05))}
+.user-chip__me:hover .user-chip__name{color:var(--brand)}
 .user-chip__name{font-weight:700;font-size:14px;color:var(--ink)}
 .user-chip__out{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer}
 .user-chip__out:hover{border-color:var(--brand);color:var(--brand)}

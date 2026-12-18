@@ -43,11 +43,6 @@
 .button-submit[disabled]{opacity:.6;cursor:wait}
 
 .p{text-align:center;color:black;font-size:14px;margin:5px 0}
-.flex-row.socials{margin-top:0}
-.btn{margin-top:10px;width:100%;height:50px;border-radius:10px;display:flex;justify-content:center;align-items:center;font-weight:500;gap:10px;
-  border:1px solid #ededef;background-color:white;cursor:pointer;transition:.2s ease-in-out;font-size:15px;font-family:inherit;color:#151717}
-.btn:hover{border:1px solid #1572C8}
-.btn svg{width:20px;height:20px}
 
 .auth-status{display:none;margin:4px 0 0;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;background:#f3f6fd;border:1px solid #d6e2fb;color:#1d3a6e}
 .auth-status.show{display:block}
@@ -56,6 +51,6 @@
 .auth-status a{color:inherit;font-weight:600}
 
 .auth-overlay *:focus-visible{outline:3px solid #1572C8;outline-offset:2px}
-@media (max-width:520px){ .form{padding:22px;border-radius:16px} .flex-row.socials{flex-direction:column;gap:0} }
+@media (max-width:520px){ .form{padding:22px;border-radius:16px} }
 @media (prefers-reduced-motion:reduce){ .auth-overlay,.form{transition:none} }
 .auth-overlay .input:focus-visible{outline:none}   /* the field border already turns blue */

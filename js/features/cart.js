@@ -14,7 +14,8 @@
  *   Cart.moveFromFavorites(id)      move a favourite into the cart
  *   Cart.undo()                     bring back the last removed line / cleared cart
  *   Cart.validate()                 list of problems that block checkout
- *   Cart.checkout({ name, email })  turn the cart into an order and empty it
+ *   Cart.checkout({ name, email, record })  turn the cart into an order and empty it
+ *                                   (record(order): save it somewhere else — the cart page gives it to the signed-in account)
  *   Cart.orders() · Cart.order(id)  past orders
  *   Cart.on(fn)                     listen for changes (also fires the "cart-changed" DOM event)
  *
@@ -294,7 +295,7 @@
         return problems;
       },
 
-      checkout({ name = '', email = '' } = {}) {
+      checkout({ name = '', email = '', record = null } = {}) {
         const problems = Cart.validate();
         if (!String(name).trim()) problems.push({ code: 'no-name', message: 'Enter your name' });
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(email).trim())) problems.push({ code: 'bad-email', message: 'Enter a valid email' });
@@ -311,7 +312,7 @@
           })),
           totals: { subtotal: t.subtotal, savings: t.savings, discount: t.discount, total: t.total, promo: t.promo },
         };
-        write(KEYS.orders, [order, ...Cart.orders()]);
+        if (typeof record === 'function') record(order); else write(KEYS.orders, [order, ...Cart.orders()]);
         undoSnapshot = null;
         save({ lines: [], promo: null }, { action: 'checkout', orderId: order.id });
         return { ok: true, order };
