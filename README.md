@@ -87,13 +87,13 @@ Rumbo/
 On every push and every pull request, GitHub Actions runs `.github/workflows/ci.yml`:
 
 1. **JavaScript syntax check** — every `.js` file must load without errors.
-2. **TravelDB tests** — `tests/travelDB.test.js` checks loading, filters, sorting, search and prices.
+2. **Tests** — `tests/travelDB.test.js` checks loading, filters, sorting, search and prices; `tests/features.test.js` checks search, filters, price conversion in every currency, the cart's prices and promo codes, broken saved data, and that every city has its hero photo.
 3. **Linked files exist** — `tests/check-files.mjs` checks that every page and stylesheet only links to files that exist.
 
 Run them yourself (Node.js 20+):
 
 ```bash
-node --test tests/travelDB.test.js
+node --test tests/*.test.js
 node tests/check-files.mjs
 ```
 
