@@ -15,3 +15,7 @@ node_modules/
 
 # Exports and archives
 *.zip
+
+# Accounts and bookings saved by server.js (real people's data — never commit)
+data/accounts.json
+data/accounts.json.tmp
