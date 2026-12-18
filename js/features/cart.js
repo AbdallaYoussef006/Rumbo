@@ -1,7 +1,8 @@
 /**
  * features/cart.js — the shopping cart (everything a cart can do).
  *
- *   Cart.add(id, { qty, date })     add an experience (adds to the quantity if it is already there)
+ *   Cart.add(id, { qty, date })     add an experience (adds to the quantity if it is already there);
+ *                                   a new line starts with the travelers and date from the home search bar
  *   Cart.remove(id)                 remove one line            Cart.clear()   empty the cart
  *   Cart.setQty(id, n)              set guests / tickets       Cart.increment(id) · Cart.decrement(id)
  *   Cart.setDate(id, 'YYYY-MM-DD')  choose the travel date
@@ -30,7 +31,7 @@
  */
 (function (global) {
   const MAX_QTY = 20;
-  const KEYS = { cart: 'rumbo:cart', orders: 'rumbo:orders', favorites: 'rumbo:favorites' };
+  const KEYS = { cart: 'rumbo:cart', orders: 'rumbo:orders', favorites: 'rumbo:favorites', tripSearch: 'rumbo:trip-search' };
 
   /** Promo codes. type "percent" takes a % off the subtotal, "fixed" takes a USD amount off. */
   const PROMOS = {
@@ -122,7 +123,7 @@
       quantity() { return state().lines.reduce((s, l) => s + l.qty, 0); },
       isEmpty() { return state().lines.length === 0; },
 
-      add(id, { qty = 1, date = null, cityId = null } = {}) {
+      add(id, { qty, date, cityId = null } = {}) {
         id = Number(id);
         const found = exp(id, cityId);
         if (!found) return { ok: false, error: 'Experience not found' };
@@ -130,10 +131,14 @@
         const s = state();
         const line = s.lines.find((x) => x.id === id);
         if (line) {
-          line.qty = clampQty(line.qty + clampQty(qty));
+          line.qty = clampQty(line.qty + clampQty(qty ?? 1));
           if (date) line.date = date;
         } else {
-          s.lines.push({ id, qty: clampQty(qty), date: date || null, addedAt: Date.now(), cityId: found.cityId });
+          // a new line starts with the travelers and date chosen in the home page search bar
+          const trip = read(KEYS.tripSearch, {}) || {};
+          const guests = qty ?? (Number(trip.guests) || 1);
+          const when = date ?? (typeof trip.date === 'string' && Cart._dateOk(trip.date) ? trip.date : null);
+          s.lines.push({ id, qty: clampQty(guests), date: when || null, addedAt: Date.now(), cityId: found.cityId });
         }
         save(s, { action: 'add', id });
         return { ok: true, line: Cart.get(id) };

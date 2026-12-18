@@ -116,14 +116,16 @@ App.start(() => {
   });
   $('#hs-date').onchange = () => { tripSearch.date = $('#hs-date').value || undefined; saveTripSearch(); paintDate(); };
   $('#hs-guests').onchange = () => { tripSearch.guests = Number($('#hs-guests').value); saveTripSearch(); paintGuests(); };
-  $('#hs-type').onchange = () => { $('#hs-type-text').textContent = $('#hs-type').value || t('allTypes'); };
-  $('#hero-search').addEventListener('submit', (e) => {
-    e.preventDefault();
+  // choosing a type filters the results straight away (no need to press Search too)
+  const applyType = () => {
     state.category = $('#hs-type').value;
     state.place = null;
+    $('#hs-type-text').textContent = state.category || t('allTypes');
     renderCategories(); renderGrid(); updateUrl();
     $('#all').scrollIntoView({ behavior: 'smooth' });
-  });
+  };
+  $('#hs-type').onchange = applyType;
+  $('#hero-search').addEventListener('submit', (e) => { e.preventDefault(); applyType(); });
 
   function renderRails() {
     const c = TravelDB.city(state.city);

@@ -126,6 +126,25 @@ test('cart totals: quantity times the price, and RUMBO10 takes 10% off', () => {
   assert.equal(cart.totals().discount, Math.round(t.subtotal * 0.1 * 100) / 100);
 });
 
+test('a new cart line starts with the travelers and date from the home search bar', () => {
+  const s = memory();
+  const soon = new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10);
+  s.setItem('rumbo:trip-search', JSON.stringify({ guests: 3, date: soon }));
+  const cart = Cart.create({ storage: s, db: TravelDB });
+  const [a, b] = priced();
+  cart.add(a.id);
+  assert.equal(cart.get(a.id).qty, 3);
+  assert.equal(cart.get(a.id).date, soon);
+  cart.add(a.id);                                   // adding it again still adds one
+  assert.equal(cart.get(a.id).qty, 4);
+  cart.add(b.id, { qty: 1 });                       // an explicit number wins
+  assert.equal(cart.get(b.id).qty, 1);
+  s.setItem('rumbo:trip-search', JSON.stringify({ guests: 2, date: '2020-01-01' }));
+  const c = priced()[2];
+  cart.add(c.id);
+  assert.equal(cart.get(c.id).date, null, 'a past date is not used');
+});
+
 test('TRIP20 needs an order of at least $200', () => {
   const cart = Cart.create({ storage: memory(), db: TravelDB });
   cart.add(priced()[0].id, { qty: 1 });
