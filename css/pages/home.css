@@ -12,7 +12,7 @@
 .hero-x{position:relative}
 .hx{position:relative;isolation:isolate;min-height:clamp(620px,42vw,880px);padding:132px 0 120px;color:#fff;display:flex;align-items:center}
 
-/* the photo: assets/img/hero/<city>.jpg (16:9). Keeps the top (tall landmarks) and fades out at the bottom */
+/* the photo: assets/img/hero/<city>.webp (16:9). Keeps the top (tall landmarks) and fades out at the bottom */
 .hero__slides,.hero__slide{position:absolute;inset:0}
 .hero__slide{opacity:0;transition:opacity .9s ease}
 .hero__slide.on{opacity:1}

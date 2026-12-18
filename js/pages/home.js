@@ -1,6 +1,6 @@
 /**
  * pages/home.js — the main page for one city (home.html)
- *   - Hero: city photo (assets/img/hero/<city>.jpg) + glass panel with stats
+ *   - Hero: city photo (assets/img/hero/<city>.webp) + glass panel with stats
  *   - Search bar: When · Guests · Filters (date + guests saved as "rumbo:trip-search" for the trip planner)
  *   - "<City> in pictures" photo cards
  *   - Top experiences + must-see places rails
@@ -57,8 +57,8 @@ App.start(() => {
       stat(HERO_ICON.star, avg, t('statRating'));
     document.title = `${t('thingsTo', { city: c.name })} — Rumbo`;
 
-    // big hero photo: assets/img/hero/<city>.jpg — falls back to the normal city photo if it's missing
-    $('#hero-slides').innerHTML = `<div class="hero__slide on"><img fetchpriority="high" src="assets/img/hero/${c.id}.jpg" alt="${esc(c.name)}"
+    // big hero photo: assets/img/hero/<city>.webp — falls back to the normal city photo if it's missing
+    $('#hero-slides').innerHTML = `<div class="hero__slide on"><img fetchpriority="high" src="assets/img/hero/${c.id}.webp" alt="${esc(c.name)}"
       onerror="this.onerror=function(){this.onerror=null;this.src='assets/img/placeholder.svg'};this.src='${esc(c.image)}'"></div>`;
     renderHeroSearch();
   }
