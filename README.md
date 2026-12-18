@@ -7,7 +7,7 @@
 Software Engineering course project · Nile University
 Plain HTML / CSS / JavaScript
 
-**Live demo:** https://abdallayoussef006.github.io/Rumbo/
+**Live demo:** https://rumbo-travel.pages.dev  ·  also on GitHub Pages: https://abdallayoussef006.github.io/Rumbo/
 
 ---
 
@@ -17,7 +17,7 @@ Plain HTML / CSS / JavaScript
 |---|---|
 | **With accounts saved in a file** (recommended) | Install [Node.js](https://nodejs.org) 18+, then in the Rumbo folder run `node server.js` and open **http://localhost:3000**. Accounts and bookings are saved in `data/accounts.json`. |
 | **Without the server** | Double-click `index.html`, or VS Code → **Live Server**. Everything works; accounts and bookings are saved in that browser only. |
-| **Live** | https://abdallayoussef006.github.io/Rumbo/ (GitHub Pages, from `main` — no server there, so accounts are saved in the browser). |
+| **Live** | https://rumbo-travel.pages.dev (Cloudflare Pages) or https://abdallayoussef006.github.io/Rumbo/ (GitHub Pages) — both update from `main`; no server there, so accounts are saved in the browser. |
 
 Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets/` next to it.
 
@@ -124,6 +124,19 @@ node tests/check-files.mjs
 
 ---
 
+## Deployment
+
+Every merge into `main` goes live by itself — nothing to upload by hand:
+
+| Where | Address | How |
+|---|---|---|
+| **Cloudflare Pages** | https://rumbo-travel.pages.dev | Cloudflare is connected to this repo and publishes `main` on every push (no build step). |
+| **GitHub Pages** | https://abdallayoussef006.github.io/Rumbo/ | Settings → Pages → *Deploy from a branch* → `main` / root. |
+
+Before that, **GitHub Actions** runs the checks (syntax, tests, linked files) on every push and pull request. Both hosts serve the website files only; to keep accounts in `data/accounts.json`, run `node server.js`.
+
+---
+
 ## Accounts and bookings
 
 `server.js` (plain Node, nothing to install) serves the website and a small API that `js/features/accounts.js` uses. Everything is kept in **`data/accounts.json`**:
@@ -141,7 +154,7 @@ node tests/check-files.mjs
 - Card payments keep only the brand and the last 4 digits.
 - The server never sends `data/accounts.json` (or `server.js`) to browsers, and `.gitignore` keeps it out of the repo.
 - You must sign in before checking out; each booking is saved to the account and shown on **My bookings**.
-- Without the server (GitHub Pages, Live Server, opening the files) the same features work, but the data is saved in that browser only.
+- Without the server (the live sites, Live Server, opening the files) the same features work, but the data is saved in that browser only.
 
 | API | Does |
 |---|---|
