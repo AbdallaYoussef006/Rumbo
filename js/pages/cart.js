@@ -7,7 +7,7 @@
  * Cart logic (prices, promos, checkout rules) lives in js/features/cart.js — this file only draws it.
  */
 App.start(() => {
-  const { $, esc, money, ICON } = App;
+  const { $, esc, money, ICON, params } = App;
   App.renderHeader();
   App.renderFooter();
 
@@ -308,7 +308,8 @@ App.start(() => {
   let promoMsg = null;
   let promoOpen = false;
   let confirmClear = false;
-  const form = { name: '', email: '', errors: {} };
+  const me = () => (window.Accounts ? Accounts.current() : null);
+  const form = { name: (me() || {}).name || '', email: (me() || {}).email || '', errors: {} };
   const pay = { method: 'visa', holder: '', number: '', exp: '', cvv: '' };   // card fields live only in this page, never saved
   let paying = false;
   // payment options. Logos: drop the brands' official files in assets/pay/ (visa, mastercard, paypal, googlepay — .png or .svg);
@@ -442,6 +443,7 @@ App.start(() => {
         : `<button class="promo-open" data-act="openpromo">${I.tag}${tx('havePromo')}</button>`}
         ${problems.length ? `<div class="problems">${tx('fixDates')}</div>` : ''}
         <button class="btn btn--big" data-act="checkout">${tx('checkout')} · ${money(t.total)}</button>
+        ${me() ? '' : `<p class="signnote">${App.t('ckSignNote')}</p>`}
         <a class="keep" href="home.html">${tx('keep')}</a>
         <p class="demo">${I.lock}${tx('demo')}</p>
       </aside>`;
@@ -506,14 +508,15 @@ App.start(() => {
         ${o.totals.discount > 0 ? `<div class="row good"><span>${tx('promo', { code: esc(o.totals.promo) })}</span><span>−${money(o.totals.discount)}</span></div>` : ''}
         <div class="row total"><b>${tx('total')}</b><b>${money(o.totals.total)}</b></div>
         ${o.payment ? `<p class="paidwith">${I.lock}${tx('paidWith', { m: methodName(o) })}</p>` : ''}
-        <div class="ticket__btns"><a class="btn" href="home.html${o.items[0] ? `?city=${o.items[0].cityId}` : ''}">${tx('more')}</a><a class="btn btn--ghost" href="my-trip.html">${tx('viewTrip')}</a></div>
+        <div class="ticket__btns"><a class="btn" href="home.html${o.items[0] ? `?city=${o.items[0].cityId}` : ''}">${tx('more')}</a><a class="btn btn--ghost" href="bookings.html">${App.t('bookings')}</a></div>
       </div>`;
   }
 
+  // the signed-in account's latest bookings (all of them are on bookings.html)
   function ordersHTML(skipId) {
-    const list = Cart.orders().filter((o) => o.id !== skipId);
+    const list = (window.Accounts ? Accounts.bookings() : []).filter((o) => o.id !== skipId);
     if (!list.length) return '';
-    return `<section class="ck-sec"><h2 class="ck-sec__title">${tx('orders')}</h2><div class="orders">${list.slice(0, 8).map((o) => `
+    return `<section class="ck-sec"><div class="sec-head"><div><h2 class="ck-sec__title">${App.t('bookings')}</h2></div><a class="keep" href="bookings.html">${App.t('bkAll')} →</a></div><div class="orders">${list.slice(0, 3).map((o) => `
       <div class="ord glass"><span class="mono">${esc(o.id)}</span>
         <span class="ord__what">${o.items.map((i) => esc(i.name)).join(' · ')}<small>${new Date(o.createdAt).toLocaleDateString(lang)} · ${exps(o.items.length)}</small></span>
         <b>${money(o.totals.total)}</b></div>`).join('')}</div></section>`;
@@ -522,7 +525,7 @@ App.start(() => {
   // city for suggestions when the cart is empty: a saved favourite's city, else the last order's, else Cairo
   function emptyCity() {
     const fav = App.fav.all().map((id) => TravelDB.experience(id, App.fav.cityOf(id))).find(Boolean);
-    const last = Cart.orders()[0];
+    const last = (window.Accounts ? Accounts.bookings() : [])[0];
     return (fav && fav.cityId) || (last && last.items[0] && last.items[0].cityId) || 'cairo';
   }
 
@@ -578,6 +581,10 @@ App.start(() => {
       if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
+    // bookings belong to an account: sign in first, then come back here and carry on
+    if (!me()) { location.href = 'index.html?next=' + encodeURIComponent('cart.html?checkout=1') + '#login'; return; }
+    if (!form.name) form.name = me().name;
+    if (!form.email) form.email = me().email;
     step = 'details'; render();
     if (window.innerWidth <= 860) $('.ck-side').scrollIntoView({ behavior: 'smooth', block: 'start' });   // phone: the form is under the list
     else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -599,11 +606,12 @@ App.start(() => {
     paying = true; render();
     setTimeout(() => {                         // demo: pretend the bank answers
       paying = false;
-      const r = Cart.checkout({ name: form.name, email: form.email });
+      let placed = null;
+      const r = Cart.checkout({ name: form.name, email: form.email, record: (o) => { placed = o; } });
       if (r.ok) {
         const payment = card ? { method: 'card', brand: brandOf(n), last4: n.slice(-4) } : { method: pay.method };   // only the last 4 digits are kept
-        try { const all = JSON.parse(localStorage.getItem('rumbo:orders') || '[]'); if (all[0] && all[0].id === r.order.id) { all[0].payment = payment; localStorage.setItem('rumbo:orders', JSON.stringify(all)); } } catch { /* storage off */ }
-        order = { ...r.order, payment };
+        order = { ...placed, payment };
+        Accounts.addBooking(order);            // saved with the account (data/accounts.json on the server) → My bookings
         Object.assign(pay, { number: '', exp: '', cvv: '' });
         step = 'done'; toast = null; window.scrollTo({ top: 0, behavior: 'smooth' });
       } else { problems = r.problems.filter((p) => /date|missing|price/.test(p.code)); if (problems.length) step = 'cart'; }
@@ -684,4 +692,12 @@ App.start(() => {
   let drawing = false;
   Cart.on(() => { if (drawing || step === 'done') return; drawing = true; setTimeout(() => { drawing = false; render(); }, 0); });
   render();
+  // the "your bookings" list under the cart: get the latest from the server (data/accounts.json)
+  window.addEventListener('accounts-changed', () => { if (step === 'cart') render(); });
+  if (me()) Accounts.sync();
+  // back from signing in (index.html?next=cart.html?checkout=1): go straight on to the details step
+  if (params.get('checkout') === '1') {
+    history.replaceState(null, '', 'cart.html');
+    if (me() && !Cart.isEmpty()) goCheckout();
+  }
 });

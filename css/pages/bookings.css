@@ -1,0 +1,61 @@
+/* =====================================================================
+   pages/bookings.css — "My bookings" (bookings.html). Uses the glass panels,
+   .ck-head, .mono and buttons from css/pages/cart.css.
+   ===================================================================== */
+
+/* totals */
+.bk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.bk-stats > div{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px}
+.bk-stats b{font-size:22px;letter-spacing:-.4px;color:var(--ink)}
+.bk-stats span{font-size:13px;color:var(--ink-3)}
+
+/* Upcoming / Past / All */
+.bk-tabs{display:inline-flex;gap:6px;margin:0 0 18px;padding:6px;border-radius:999px;background:var(--glass-field);border:1px solid var(--glass-field-rim);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bk-tabs button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:0;border-radius:999px;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--ink-2)}
+.bk-tabs button span{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;font-size:12px;background:var(--bg-2);color:var(--ink-2)}
+.bk-tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(21,32,43,.08)}
+.bk-tabs button.on span{background:var(--grad);color:#fff}
+
+/* one booking = one ticket */
+.bk-list{display:grid;gap:16px}
+.bk{padding:18px 22px;border-radius:22px}
+.bk--past{opacity:.86}
+.bk__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.bk__head > div{display:flex;flex-direction:column;gap:2px}
+.bk__head small{font-size:13px;color:var(--ink-3)}
+.bk-status{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.bk-status.up{color:#fff;background:var(--grad)}
+.bk-status.done{color:var(--good);background:rgba(30,142,90,.12)}
+.bk__items{list-style:none;margin:0;padding:6px 0}
+.bk-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bk-item:last-child{border-bottom:0}
+.bk-item__img{display:block;width:64px;height:52px;border-radius:12px;overflow:hidden;background:var(--bg-2)}
+.bk-item__img img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-item__txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bk-item__name{font-weight:700;font-size:15px;line-height:1.35;color:var(--ink)}
+.bk-item__name:hover{color:var(--brand)}
+.bk-item small{font-size:13px;color:var(--ink-3)}
+.bk-item > b{font-size:15px;white-space:nowrap}
+.bk__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.bk__total{font-size:14px;color:var(--ink-2)}
+.bk__total b{margin-left:6px;font-size:20px;color:var(--ink)}
+.bk-none{padding:22px;border-radius:18px;text-align:center;color:var(--ink-2)}
+
+/* signed out / no bookings yet */
+.bk-gate{max-width:620px;margin:6px auto 0;padding:40px 30px;text-align:center}
+.bk-gate__icon{display:inline-grid;place-items:center;width:72px;height:72px;margin-bottom:14px;border-radius:50%;background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(21,114,200,.3)}
+.bk-gate__icon svg{width:32px;height:32px}
+.bk-gate h2{margin:0 0 8px;font-size:23px}
+.bk-gate p{margin:0 auto 20px;max-width:430px;color:var(--ink-2);line-height:1.6}
+.bk-gate__btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:860px){ .bk-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){
+  .bk{padding:16px}
+  .bk-item{grid-template-columns:52px minmax(0,1fr);}
+  .bk-item > b{grid-column:2}
+  .bk-item__img{width:52px;height:44px}
+  .bk-tabs{display:flex}
+  .bk-tabs button{flex:1;justify-content:center;padding:8px 10px}
+}
