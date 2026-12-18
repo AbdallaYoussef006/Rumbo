@@ -15,8 +15,6 @@ Plain HTML / CSS / JavaScript
 
 | How | Steps |
 |---|---|
-| **With accounts saved in a file** (recommended) | Install [Node.js](https://nodejs.org) 18+, then in the Rumbo folder run `node server.js` and open **http://localhost:3000**. Accounts and bookings are saved in `data/accounts.json`. |
-| **Without the server** | Double-click `index.html`, or VS Code → **Live Server**. Everything works; accounts and bookings are saved in that browser only. |
 | **Live** | https://rumbo-travel.pages.dev (Cloudflare Pages) or https://abdallayoussef006.github.io/Rumbo/ (GitHub Pages) — both update from `main`; no server there, so accounts are saved in the browser. |
 
 Keep the folder together — every page needs `css/`, `js/`, `data/` and `assets/` next to it.
