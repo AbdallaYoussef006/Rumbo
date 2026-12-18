@@ -15,21 +15,21 @@
 (function (App) {
   const { $, esc, ICON, t, params } = App;
 
-  /* Signed-in user (saved by js/features/auth.js after a successful sign-in) */
-  function currentUser() { try { return JSON.parse(localStorage.getItem('rumbo:user')); } catch { return null; } }
+  /* Signed-in account (js/features/accounts.js). The name opens My bookings. */
+  const currentUser = () => (window.Accounts ? Accounts.current() : null);
   function userChip() {
     const u = currentUser();
     if (!u) return `<a class="sign-in-link hide-md nav-ic" href="index.html#login" title="${t('signIn')}">${ICON.user}<span>${t('signIn')}</span></a>`;
     const initial = esc((u.name || u.email || '?').trim().charAt(0).toUpperCase());
-    const pic = u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-    return `<span class="user-chip" title="${esc(u.email)}"><span class="user-chip__avatar">${initial}${pic}</span>` +
-           `<span class="user-chip__name hide-md">${esc((u.name || '').split(' ')[0])}</span>` +
+    return `<span class="user-chip" title="${esc(u.email)}">` +
+           `<a class="user-chip__me" href="bookings.html" title="${t('bookings')}"><span class="user-chip__avatar">${initial}</span>` +
+           `<span class="user-chip__name hide-md">${esc((u.name || '').split(' ')[0])}</span></a>` +
            `<button type="button" class="user-chip__out" id="logout-btn">${t('logOut')}</button></span>`;
   }
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#logout-btn')) return;
-    try { localStorage.removeItem('rumbo:user'); } catch { /* ignore */ }
-    location.href = 'index.html#logout';   // js/features/auth.js signs out of Firebase there
+    if (window.Accounts) Accounts.signOut();
+    location.href = 'index.html';
   });
 
   function renderHeader(opts = {}) {
