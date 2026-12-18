@@ -10,7 +10,7 @@ App.start(() => {
   App.renderFooter();
 
   function render() {
-    const items = fav.all().map((id) => TravelDB.experience(id)).filter(Boolean);
+    const items = fav.all().map((id) => TravelDB.experience(id, fav.cityOf(id))).filter(Boolean);
     if (!items.length) {
       $('#summary').innerHTML = '';
       $('#list').innerHTML = `

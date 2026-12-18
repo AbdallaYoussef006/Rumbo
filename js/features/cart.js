@@ -59,9 +59,13 @@
     const write = (key, value) => { try { store.setItem(key, JSON.stringify(value)); } catch { /* private mode: ignore */ } };
 
     const state = () => {
-      const s = read(KEYS.cart, {});
-      return { lines: Array.isArray(s.lines) ? s.lines : [], promo: s.promo || null };
+      const s = read(KEYS.cart, {}) || {};
+      // keep only well-formed lines, so broken saved data can't break the page
+      const lines = Array.isArray(s.lines) ? s.lines.filter((l) => l && Number.isInteger(Number(l.id)) && Number(l.id) > 0)
+        .map((l) => ({ ...l, id: Number(l.id), qty: clampQty(l.qty) })) : [];
+      return { lines, promo: typeof s.promo === 'string' ? s.promo : null };
     };
+    const favList = () => { const f = read(KEYS.favorites, []); return Array.isArray(f) ? f.map(Number).filter((n) => n > 0) : []; };
     const save = (s, detail) => {
       write(KEYS.cart, s);
       const info = { ...detail, count: s.lines.length };
@@ -72,11 +76,12 @@
     };
 
     const clampQty = (n) => Math.min(MAX_QTY, Math.max(1, Math.floor(Number(n) || 1)));
-    const exp = (id) => { const d = DB(); return d && d.experience ? d.experience(id) : null; };
+    // cityId: the same ticket id can exist in two cities (e.g. Dubai and Abu Dhabi) — prefer the one it was added from
+    const exp = (id, cityId) => { const d = DB(); return d && d.experience ? d.experience(id, cityId) : null; };
 
     /* ---------- pricing ---------- */
     function priceLine(line) {
-      const e = exp(line.id);
+      const e = exp(line.id, line.cityId);
       if (!e) return { ...line, experience: null, available: false, unit: 0, original: 0, total: 0, savings: 0 };
       const p = e.price || {};
       const available = p.from != null;
@@ -104,7 +109,7 @@
     const Cart = {
       MAX_QTY, PROMOS,
 
-      /** Raw saved lines: [{ id, qty, date, addedAt }] */
+      /** Raw saved lines: [{ id, qty, date, addedAt, cityId }] */
       all() { return state().lines; },
 
       /** Lines with the experience and prices filled in. */
@@ -116,9 +121,10 @@
       quantity() { return state().lines.reduce((s, l) => s + l.qty, 0); },
       isEmpty() { return state().lines.length === 0; },
 
-      add(id, { qty = 1, date = null } = {}) {
+      add(id, { qty = 1, date = null, cityId = null } = {}) {
         id = Number(id);
-        if (!exp(id)) return { ok: false, error: 'Experience not found' };
+        const found = exp(id, cityId);
+        if (!found) return { ok: false, error: 'Experience not found' };
         if (date != null && !Cart._dateOk(date)) return { ok: false, error: 'Choose a date that is today or later' };
         const s = state();
         const line = s.lines.find((x) => x.id === id);
@@ -126,7 +132,7 @@
           line.qty = clampQty(line.qty + clampQty(qty));
           if (date) line.date = date;
         } else {
-          s.lines.push({ id, qty: clampQty(qty), date: date || null, addedAt: Date.now() });
+          s.lines.push({ id, qty: clampQty(qty), date: date || null, addedAt: Date.now(), cityId: found.cityId });
         }
         save(s, { action: 'add', id });
         return { ok: true, line: Cart.get(id) };
@@ -251,17 +257,20 @@
       saveForLater(id) {
         id = Number(id);
         if (!Cart.has(id)) return false;
-        const favs = read(KEYS.favorites, []);
+        const favs = favList();
+        const line = state().lines.find((x) => x.id === id);
         if (!favs.includes(id)) write(KEYS.favorites, [...favs, id]);
+        if (line && line.cityId) { const m = read('rumbo:fav-cities', {}) || {}; m[id] = line.cityId; write('rumbo:fav-cities', m); }
         Cart.remove(id);
         if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('favorites-changed', { detail: { id, on: true } }));
         return true;
       },
       moveFromFavorites(id, opts) {
         id = Number(id);
-        const favs = read(KEYS.favorites, []);
+        const favs = favList();
         if (!favs.includes(id)) return { ok: false, error: 'Not in your favourites' };
-        const r = Cart.add(id, opts);
+        const m = read('rumbo:fav-cities', {}) || {};
+        const r = Cart.add(id, { cityId: m[id] || null, ...opts });
         if (r.ok) {
           write(KEYS.favorites, favs.filter((x) => x !== id));
           if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('favorites-changed', { detail: { id, on: false } }));
@@ -302,13 +311,13 @@
           })),
           totals: { subtotal: t.subtotal, savings: t.savings, discount: t.discount, total: t.total, promo: t.promo },
         };
-        write(KEYS.orders, [order, ...read(KEYS.orders, [])]);
+        write(KEYS.orders, [order, ...Cart.orders()]);
         undoSnapshot = null;
         save({ lines: [], promo: null }, { action: 'checkout', orderId: order.id });
         return { ok: true, order };
       },
 
-      orders() { return read(KEYS.orders, []); },
+      orders() { const o = read(KEYS.orders, []); return Array.isArray(o) ? o.filter((x) => x && x.id && Array.isArray(x.items) && x.totals) : []; },
       order(orderId) { return Cart.orders().find((o) => o.id === orderId) || null; },
 
       /* ---------- events ---------- */
@@ -339,7 +348,8 @@
     const btn = ev.target.closest('[data-cart-add]');
     if (!btn) return;
     ev.preventDefault(); ev.stopPropagation();
-    const r = Cart.add(btn.dataset.cartAdd, { qty: btn.dataset.qty, date: btn.dataset.date || null });
+    const host = btn.closest('[data-city]');
+    const r = Cart.add(btn.dataset.cartAdd, { qty: btn.dataset.qty, date: btn.dataset.date || null, cityId: btn.dataset.city || (host && host.dataset.city) || null });
     btn.classList.toggle('in-cart', r.ok);
     if (r.ok && btn.classList.contains('card-cart')) btn.textContent = global.App && App.t ? App.t('inCart') : 'In cart ✓';
   });

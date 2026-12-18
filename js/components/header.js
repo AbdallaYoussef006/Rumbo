@@ -29,11 +29,13 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#logout-btn')) return;
     try { localStorage.removeItem('rumbo:user'); } catch { /* ignore */ }
-    location.href = 'index.html';
+    location.href = 'index.html#logout';   // js/features/auth.js signs out of Firebase there
   });
 
   function renderHeader(opts = {}) {
-    const city = opts.city || params.get('city') || 'cairo';
+    // only a real city id goes into the links: anything else in ?city= (e.g. HTML) falls back to Cairo
+    const asked = String(opts.city || params.get('city') || '').toLowerCase();
+    const city = (window.TravelDB && TravelDB.city(asked) || {}).id || 'cairo';
     const header = document.createElement('header');
     header.className = 'header';
     header.innerHTML = `
@@ -50,7 +52,7 @@
           ${App.themeSwitch()}
           <span class="nav-break" aria-hidden="true"></span>
           <a class="hide-md nav-ic" href="home.html?city=${city}#destinations" title="${t('destinations')}">${ICON.plane}<span>${t('destinations')}</span></a>
-          <a class="hide-md nav-ic" href="planner.html${params.get('city') ? `?city=${city}` : ''}" title="${t('planner')}">${ICON.calendar}<span>${t('planner')}</span></a>
+          <a class="hide-md nav-ic" href="planner.html${asked && city === asked ? `?city=${city}` : ''}" title="${t('planner')}">${ICON.calendar}<span>${t('planner')}</span></a>
           <a class="fav-link" href="my-trip.html" title="${t('myTrip')}">${ICON.heart}<span class="fav-count" id="fav-count">0</span></a>
           <a class="fav-link cart-link" href="cart.html" title="${t('cartTitle')}">${ICON.cart}<span class="fav-count" id="cart-count">0</span></a>
           ${userChip()}

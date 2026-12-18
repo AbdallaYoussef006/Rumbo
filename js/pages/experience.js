@@ -92,11 +92,11 @@ App.start(() => {
     cartBtn.querySelector('span').textContent = e.price.from == null ? t('xUnavailable') : line ? t('xInCartGo', { n: line.qty }) : t('addCart');
     cartBtn.disabled = e.price.from == null;
   };
-  cartBtn.addEventListener('click', () => { if (Cart.has(e.id)) location.href = 'cart.html'; else Cart.add(e.id); });
+  cartBtn.addEventListener('click', () => { if (Cart.has(e.id)) location.href = 'cart.html'; else Cart.add(e.id, { cityId: e.cityId }); });
   Cart.on(paintCart); paintCart();
 
   const btn = $('#save-btn');
   const paint = (on) => { btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? t('xSavedTrip') : t('xSaveTrip'); };
-  btn.addEventListener('click', () => paint(fav.toggle(e.id)));
+  btn.addEventListener('click', () => paint(fav.toggle(e.id, e.cityId)));
   document.addEventListener('favorites-changed', (ev) => { if (ev.detail.id === e.id) paint(ev.detail.on); });
 });

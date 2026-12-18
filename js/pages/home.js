@@ -1,6 +1,6 @@
 /**
  * pages/home.js — the main page for one city (home.html)
- *   - Hero: city photo (assets/img/hero/<city>.jpg) + glass panel with stats
+ *   - Hero: city photo (assets/img/hero/<city>.webp) + glass panel with stats
  *   - Search bar: When · Guests · Filters (date + guests saved as "rumbo:trip-search" for the trip planner)
  *   - "<City> in pictures" photo cards
  *   - Top experiences + must-see places rails
@@ -57,8 +57,8 @@ App.start(() => {
       stat(HERO_ICON.star, avg, t('statRating'));
     document.title = `${t('thingsTo', { city: c.name })} — Rumbo`;
 
-    // big hero photo: assets/img/hero/<city>.jpg — falls back to the normal city photo if it's missing
-    $('#hero-slides').innerHTML = `<div class="hero__slide on"><img fetchpriority="high" src="assets/img/hero/${c.id}.jpg" alt="${esc(c.name)}"
+    // big hero photo: assets/img/hero/<city>.webp — falls back to the normal city photo if it's missing
+    $('#hero-slides').innerHTML = `<div class="hero__slide on"><img fetchpriority="high" src="assets/img/hero/${c.id}.webp" alt="${esc(c.name)}"
       onerror="this.onerror=function(){this.onerror=null;this.src='assets/img/placeholder.svg'};this.src='${esc(c.image)}'"></div>`;
     renderHeroSearch();
   }
@@ -190,23 +190,8 @@ App.start(() => {
     $('#rail-pics').scrollLeft = 0;
   }
 
-  /* Special background for cities that have one (assets/bg/city/<city>-light.jpg + -dark.jpg).
-     Add a city id here once its two pictures are in the folder. */
-  const CITY_BG = ['london'];
-  /* The soft radial gradient background (css/components/glass-bg.css) is used on every city.
-     It wins over the city pictures in CITY_BG. To limit it to some cities again, use a list like ['london']. */
-  const GLASS_BG = 'all';
-  function renderCityBg() {
-    const root = document.documentElement, id = state.city;
-    const glass = GLASS_BG === 'all' || GLASS_BG.includes(id);
-    root.classList.toggle('bg-glass', glass);
-    const on = CITY_BG.includes(id) && !glass;
-    root.classList.toggle('city-bg', on);
-    // full address, because a url() inside a CSS variable is read relative to the CSS file, not the page
-    const pic = (mode) => `url("${new URL(`assets/bg/city/${id}-${mode}.jpg`, location.href).href}")`;
-    root.style.setProperty('--city-bg-light', on ? pic('light') : '');
-    root.style.setProperty('--city-bg-dark', on ? pic('dark') : '');
-  }
+  /* Every page uses the soft gradient background (css/components/glass-bg.css). */
+  function renderCityBg() { document.documentElement.classList.add('bg-glass'); }
 
   function renderAll() {
     renderCityBg(); renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations();

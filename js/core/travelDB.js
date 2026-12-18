@@ -12,7 +12,6 @@
  *   TravelDB.cities({ country: 'eg' });           // cities in a country
  *   TravelDB.city('cairo');                       // one city
  *   TravelDB.locations('cairo');                  // top places that have experiences
- *   TravelDB.experiencesAt(placeId);              // experiences at one place
  *   TravelDB.experiences({ city: 'cairo', maxPrice: 50, sort: 'rating' });
  *   TravelDB.search('pyramids');                  // full-text over everything
  *   TravelDB.img(exp.image, 600);                 // resized image URL
@@ -41,11 +40,7 @@
       return (db = await res.json());
     },
 
-    get meta() { return db.meta; },
-
     countries() { return db.countries; },
-
-    country(id) { return db.countries.find((c) => c.id === norm(id) || c.code === id); },
 
     cities({ country } = {}) {
       return country ? db.cities.filter((c) => c.countryCode.toLowerCase() === norm(country)) : db.cities;
@@ -58,13 +53,6 @@
       let list = cityId ? db.locations.filter((l) => l.cityId === norm(cityId)) : db.locations;
       if (!all) list = list.filter((l) => l.experienceIds && l.experienceIds.length);
       return list;
-    },
-
-    /** Experiences linked to one place, in popularity order. */
-    experiencesAt(locationId, cityId) {
-      const l = this.location(locationId, cityId);
-      if (!l) return [];
-      return db.experiences.filter((e) => e.cityId === l.cityId && l.experienceIds.includes(e.id));
     },
 
     /** One place. Pass cityId too: a few places (e.g. Pompeii) are listed under two cities. */

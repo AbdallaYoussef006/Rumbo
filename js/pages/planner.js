@@ -348,7 +348,7 @@
 
     function savePlan(btn, plan) {
       if (btn.dataset.done) { location.href = 'my-trip.html'; return; }
-      plan.days.forEach((d) => d.items.forEach((it) => { if (!fav.has(it.c.e.id)) fav.toggle(it.c.e.id); }));
+      plan.days.forEach((d) => d.items.forEach((it) => { if (!fav.has(it.c.e.id)) fav.toggle(it.c.e.id, it.c.e.cityId); }));
       document.querySelectorAll('#plan [data-fav]').forEach((b) => b.classList.add('on'));
       btn.dataset.done = '1';
       btn.querySelector('span').textContent = t('plSaved');

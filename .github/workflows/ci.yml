@@ -1,5 +1,5 @@
 # GitHub Actions — runs on every push and every pull request.
-# 1. JavaScript syntax check   2. TravelDB tests   3. every page links only to files that exist
+# 1. JavaScript syntax check   2. tests (tests/*.test.js)   3. every page links only to files that exist
 name: CI
 
 on:
@@ -21,8 +21,8 @@ jobs:
           find js data tests -name '*.js' -print0 | xargs -0 -n1 node --check
           echo "All JavaScript files parse."
 
-      - name: TravelDB tests
-        run: node --test tests/travelDB.test.js
+      - name: Tests — database, search, filters, prices, cart
+        run: node --test tests/*.test.js
 
       - name: Linked files exist
         run: node tests/check-files.mjs

@@ -51,7 +51,7 @@
 
   /** item = a place or an experience with `exp: true|false` added */
   function picCard(it, cityId) {
-    const attrs = it.exp ? `data-exp="${it.id}"` : `data-place="${it.id}" data-place-city="${cityId}"`;
+    const attrs = it.exp ? `data-exp="${it.id}" data-city="${cityId}"` : `data-place="${it.id}" data-place-city="${cityId}"`;
     return `<article class="pic" ${attrs} tabindex="0" role="link" aria-label="${esc(it.name)}" title="${esc(it.name)}">
         ${img(it.image, it.name)}
         ${it.exp ? `<button class="heart ${App.fav.has(it.id) ? 'on' : ''}" data-fav="${it.id}" aria-label="${esc(t('favorites'))}">${ICON.heart}</button>` : ''}
