@@ -1,8 +1,7 @@
 /* =====================================================================
    components/glass-bg.css — soft radial gradient page background
    (based on the Uiverse.io gradient by mihocsaszilard).
-   Used on the home page for every city (GLASS_BG in js/pages/home.js):
-   that file adds .bg-glass to <html>.
+   Used on every page: class "bg-glass" on <html> (the home page adds it in js/pages/home.js).
    The gradient stays still while the page scrolls (fixed).
    Light and dark each have their own colours below.
    ===================================================================== */

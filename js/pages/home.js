@@ -190,23 +190,8 @@ App.start(() => {
     $('#rail-pics').scrollLeft = 0;
   }
 
-  /* Special background for cities that have one (assets/bg/city/<city>-light.jpg + -dark.jpg).
-     Add a city id here once its two pictures are in the folder. */
-  const CITY_BG = ['london'];
-  /* The soft radial gradient background (css/components/glass-bg.css) is used on every city.
-     It wins over the city pictures in CITY_BG. To limit it to some cities again, use a list like ['london']. */
-  const GLASS_BG = 'all';
-  function renderCityBg() {
-    const root = document.documentElement, id = state.city;
-    const glass = GLASS_BG === 'all' || GLASS_BG.includes(id);
-    root.classList.toggle('bg-glass', glass);
-    const on = CITY_BG.includes(id) && !glass;
-    root.classList.toggle('city-bg', on);
-    // full address, because a url() inside a CSS variable is read relative to the CSS file, not the page
-    const pic = (mode) => `url("${new URL(`assets/bg/city/${id}-${mode}.jpg`, location.href).href}")`;
-    root.style.setProperty('--city-bg-light', on ? pic('light') : '');
-    root.style.setProperty('--city-bg-dark', on ? pic('dark') : '');
-  }
+  /* Every page uses the soft gradient background (css/components/glass-bg.css). */
+  function renderCityBg() { document.documentElement.classList.add('bg-glass'); }
 
   function renderAll() {
     renderCityBg(); renderCategories(); renderHero(); renderPics(); renderRails(); renderGrid(); renderDestinations();

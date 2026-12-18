@@ -52,5 +52,4 @@
   });
 
   App.search = { render, close };
-  App.closeSearch = close;   // short name used by pages
 })(window.App);
