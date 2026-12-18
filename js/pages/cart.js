@@ -474,7 +474,7 @@ App.start(() => {
   }
 
   function savedHTML() {
-    const favs = App.fav.all().map((id) => TravelDB.experience(id)).filter((e) => e && !Cart.has(e.id));
+    const favs = App.fav.all().map((id) => TravelDB.experience(id, App.fav.cityOf(id))).filter((e) => e && !Cart.has(e.id));
     if (!favs.length) return '';
     return `<section class="ck-sec"><h2 class="ck-sec__title">${tx('savedTitle')}</h2><div class="saved">${favs.slice(0, 6).map((e) => `
       <div class="sv glass"><a href="${lineLink(e)}">${App.img(TravelDB.img(e.image, 200), e.name)}</a>
@@ -521,7 +521,7 @@ App.start(() => {
 
   // city for suggestions when the cart is empty: a saved favourite's city, else the last order's, else Cairo
   function emptyCity() {
-    const fav = App.fav.all().map((id) => TravelDB.experience(id)).find(Boolean);
+    const fav = App.fav.all().map((id) => TravelDB.experience(id, App.fav.cityOf(id))).find(Boolean);
     const last = Cart.orders()[0];
     return (fav && fav.cityId) || (last && last.items[0] && last.items[0].cityId) || 'cairo';
   }
