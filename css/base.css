@@ -23,7 +23,7 @@
   --accent:#F29E38;         /* saffron: stars, favourites counter */
   --ink:#15202B;            /* main text */
   --ink-2:#4A5562;          /* secondary text */
-  --ink-3:#8A94A0;          /* hints */
+  --ink-3:#5F6A76;          /* hints (dark enough for WCAG AA on white and light grey) */
   --line:#E6E9ED;
   --bg:#FFFFFF;
   --page-pattern:url(../assets/bg/pattern-light.jpg);   /* travel pattern behind every page, repeats down */
