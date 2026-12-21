@@ -74,6 +74,7 @@ Rumbo/
 │   ├── features/     accounts · sign-in popup · cart
 │   └── pages/        one script per page
 │
+├── docs/             SRS and UML diagrams
 ├── data/             The travel database (+ accounts.json, made by server.js)
 ├── assets/           Photos, logos, backgrounds, payment logos
 ├── tests/            Automatic checks (GitHub Actions)
@@ -98,6 +99,28 @@ Run them yourself (Node.js 20+):
 node --test tests/*.test.js
 node tests/check-files.mjs
 ```
+
+---
+
+## 📄 Documents
+
+| Document | File |
+|---|---|
+| Software Requirements Specification (SRS) | [docs/SRS.pdf](docs/SRS.pdf) |
+| UML diagrams — use case, 2 class, 4 sequence (all in one PDF) | [docs/uml/Rumbo-UML-Diagrams.pdf](docs/uml/Rumbo-UML-Diagrams.pdf) |
+
+<details>
+<summary>See the UML diagrams</summary>
+
+![Use case diagram](docs/uml/use-case.png)
+![Class diagram A — travel data, planner and favourites](docs/uml/class-a-travel-data.png)
+![Class diagram B — cart, orders, accounts and server](docs/uml/class-b-cart-accounts-server.png)
+![Sequence diagram — sign in and sign up](docs/uml/seq-sign-in.png)
+![Sequence diagram — cart, checkout and booking](docs/uml/seq-checkout.png)
+![Sequence diagram — smart trip planner](docs/uml/seq-trip-planner.png)
+![Sequence diagram — live search and experience page](docs/uml/seq-search-experience.png)
+
+</details>
 
 ---
 
