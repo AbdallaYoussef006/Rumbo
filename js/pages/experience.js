@@ -37,7 +37,9 @@ App.start(() => {
   const similar = TravelDB.experiences({ city: e.cityId, category: e.category, sort: 'rating' })
     .filter((x) => x.id !== e.id).slice(0, 4);
   const hasMap = typeof e.lat === 'number' && typeof e.lng === 'number';
-  const d = 0.01;
+  // Google Maps finds the place by name (shows its card), centred on our coordinates
+  const mapLabel = place && place.cityId === city.id ? `${place.name}, ${city.name}` : `${city.name}, ${city.country}`;
+  const mapQuery = place && place.cityId === city.id ? mapLabel : `${e.lat},${e.lng}`;
 
   $('#page').innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -63,8 +65,13 @@ App.start(() => {
           <ul class="features">${e.features.map((f) => `<li>✓ ${esc(f)}</li>`).join('')}</ul>` : ''}
 
         ${hasMap ? `<h3 style="margin:22px 0 0">${t('xLocation')}</h3>
-          <div class="map"><iframe title="${t('xLocation')}" loading="lazy"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=${e.lng - d}%2C${e.lat - d}%2C${e.lng + d}%2C${e.lat + d}&layer=mapnik&marker=${e.lat}%2C${e.lng}"></iframe></div>` : ''}
+          <div class="map">
+            <iframe title="${t('xLocation')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+              src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&ll=${e.lat},${e.lng}&z=15&hl=${encodeURIComponent(App.lang || 'en')}&output=embed"></iframe>
+            <a class="map__bar" href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}" target="_blank" rel="noopener">
+              <span class="map__go">${t('xDirections')} →</span><span class="map__addr">${esc(mapLabel)}</span>
+            </a>
+          </div>` : ''}
       </div>
 
       <aside class="book">
